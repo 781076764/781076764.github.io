@@ -3,26 +3,35 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.24",
+                         "date":  "2026-12-19",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "新增：全自动无感更新：启动器随游戏自动启动或手动打开检测到任意新版本时，不再等待点击，立即在后台自动下载、校验 SHA-256、替换为新版程序并无缝重启同步内置插件，全程无需用户操作；网络偶发波动时支持后台自动重试（最多 2 次），同时保留手动「检查更新 / 重试更新」按钮。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe"
+                                                                        ],
+                                                            "size":  4870144,
+                                                            "sha256":  "5f9f111f13d4293631fa4f82f896b714d677c49c25244b80e653d2e8f6d44985"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.23",
                          "date":  "2026-12-19",
                          "mandatory":  false,
                          "minSupported":  "2.0",
                          "changes":  [
                                          "优化：启动器字体加粗与字号微调：启动器全局字体统一加粗并略微增大字号，同步微调卡片与底部栏排版间距，进一步提升亚克力背景下的文字清晰度与易读性。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe"
-                                                                        ],
-                                                            "size":  4869632,
-                                                            "sha256":  "ec3baeded2e090553213b501100cce4011823e1f2d292936c6cdbb049ac9e9c1"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.22",
