@@ -2,6 +2,8 @@
 
 星轨助手（英雄联盟客户端增强助手）的官网与下载页。纯静态 HTML / CSS / JS，零依赖零构建，推送到 GitHub 即自动发布到 GitHub Pages。首页同时承担「产品介绍 + 下载 + 更新日志」，版本数据来自 `updates/*.json`，安装包放在 `downloads/`。
 
+本仓库的本地目录是 **`D:\星轨助手\网站\`**（与 `源码\`、`编译后文件\` 同级），下文所有命令都在该目录执行。
+
 ## 线上地址
 
 | 内容 | 地址 |
@@ -18,7 +20,7 @@
 ## 目录结构
 
 ```
-.
+D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
 ├── index.html            # 官网首页：首屏 / 功能特性 / 界面预览 / 快速上手 / 下载 / 更新日志 / FAQ
 ├── updates.html          # 旧地址兼容页：meta refresh + 脚本跳转到首页（保留 hash）
 ├── styles.css            # 公共样式：主题变量、导航、按钮、首屏基础布局、页脚、动效
@@ -40,7 +42,7 @@
 └── README.md             # 本手册
 ```
 
-素材来源（软件目录 `D:\星轨助手\`，只读取复制，未改动原目录）：
+素材来源（软件目录 `D:\星轨助手\`，只读取复制到 `D:\星轨助手\网站\`，未改动源码与成品）：
 
 - 截图：`编译后文件/ui-work/preview/`（`bench.png → panel.png`、`hex-integrated.jpg → hex-recommend.jpg`、`hex-ranking.jpg`、`team.png`、`social.png`、`settings.png`、`dock.png`、`launcher.png`）
 - 图标与横幅：`编译后文件/ui-work/art/star.png`、`star.ico → favicon.ico`、`header.png`
@@ -67,6 +69,7 @@
 本地预览：
 
 ```bash
+cd /d "D:\星轨助手\网站"
 python -m http.server 8000
 # 打开 http://localhost:8000/ ；直接双击 index.html 会因为浏览器限制读不到 JSON
 ```
@@ -79,7 +82,7 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
 
 ## 发布新版本
 
-发版 = **构建 → 替换 `downloads/` 里的 exe → 改两个 JSON → 改页面里写死的版本号 → 推送**。
+发版 = **构建 → 替换 `downloads/` 里的 exe → 改两个 JSON → 改页面里写死的版本号 → 推送**。以下命令均在 `D:\星轨助手\网站\` 目录执行。
 
 1. **构建**：在 `D:\星轨助手\源码\` 双击 `一键打包.bat`，或运行
 
