@@ -90,30 +90,41 @@
         <span class="eclipse-orbit orbit-b"><i></i></span>
       </div>
 
-      <div class="container hero-inner">
-        <div class="hero-top reveal">
-          <span class="hero-chip"><span class="dot" aria-hidden="true"></span>最新版本 <strong data-bind="version">v2.20</strong></span>
-          <span class="hero-chip hero-chip-ghost">Windows 10 / 11 · 64 位</span>
-          <span class="hero-chip hero-chip-ghost"><span data-bind="date">2026年12月19日</span> 发布</span>
+      <div class="container hero-main">
+        <div class="hero-inner">
+          <div class="hero-top reveal">
+            <span class="hero-chip"><span class="dot" aria-hidden="true"></span>最新版本 <strong data-bind="version">v2.20</strong></span>
+            <span class="hero-chip hero-chip-ghost">Windows 10 / 11 · 64 位</span>
+          </div>
+
+          <h1 class="hero-title split" data-split>星轨助手</h1>
+          <p class="hero-tagline reveal" data-delay="1">大乱斗，更从容。</p>
+          <p class="hero-desc reveal" data-delay="2">
+            英雄联盟客户端增强助手。单文件内置开源 Pengu Loader 核心与全套增强插件：共享池助手、海克斯局内推荐、
+            英雄排行榜、选人与对局增强……17 项功能，下载一个 exe 就能用。
+          </p>
+
+          <div class="hero-actions reveal" data-delay="3">
+            <a class="pill-btn pill-btn-solid" href="#download" data-bind-href="download">
+              下载最新版
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+            </a>
+            <a class="pill-btn pill-btn-ghost" href="#features">
+              探索功能
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
         </div>
 
-        <h1 class="hero-title split" data-split>星轨助手</h1>
-        <p class="hero-tagline reveal" data-delay="1">大乱斗，更从容。</p>
-        <p class="hero-desc reveal" data-delay="2">
-          英雄联盟客户端增强助手。单文件内置开源 Pengu Loader 核心与全套增强插件：共享池助手、海克斯局内推荐、
-          英雄排行榜、选人与对局增强……17 项功能，下载一个 exe 就能用。
-        </p>
-
-        <div class="hero-actions reveal" data-delay="3">
-          <a class="pill-btn pill-btn-solid" href="#download" data-bind-href="download">
-            下载最新版
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
-          </a>
-          <a class="pill-btn pill-btn-ghost" href="#features">
-            探索功能
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-          </a>
-        </div>
+        <!-- 首屏右侧：最新版本下载卡片（数据来自 updates/latest.json） -->
+        <aside class="hero-download" id="download" aria-label="下载最新版本">
+          <div id="latestMount" class="latest-mount" data-variant="hero" aria-live="polite">
+            <div class="state-card">正在读取版本清单…</div>
+          </div>
+          <noscript>
+            <div class="state-card state-error">下载卡片需要启用 JavaScript 才能显示，也可以直接查看 <a href="updates/latest.json">updates/latest.json</a> 或前往 <a href="#changelog">更新日志</a>。</div>
+          </noscript>
+        </aside>
       </div>
 
       <div class="hero-foot">
@@ -122,6 +133,7 @@
             <div><strong data-count="17">17</strong><span>项客户端增强</span></div>
             <div><strong data-bind="size">4.6 MB</strong><span>单文件体积</span></div>
             <div><strong data-bind="version">v2.20</strong><span>最新版本</span></div>
+            <div><strong class="stat-date" data-bind="date">2026年12月19日</strong><span>发布日期</span></div>
           </div>
           <a class="scroll-cue" href="#features" aria-label="向下滚动到功能特性">
             <span>SCROLL</span>
@@ -452,35 +464,12 @@
       </div>
     </section>
 
-    <!-- ===================== 下载 ===================== -->
-    <section class="section section-download" id="download">
-      <div class="container">
-        <header class="section-head split-head">
-          <div>
-            <span class="kicker reveal">04 — DOWNLOAD · 下载</span>
-            <h2 class="statement-title reveal" data-delay="1">获取<span class="grad-text">星轨助手</span></h2>
-          </div>
-          <p class="statement-lead reveal" data-delay="2">
-            下载最新的单文件版本，运行即用。每个版本附带 SHA-256 校验值，下载后可核对文件完整性。
-          </p>
-        </header>
-
-        <div id="latestMount" class="latest-mount" aria-live="polite">
-          <div class="state-card">正在读取版本清单…</div>
-        </div>
-
-        <noscript>
-          <div class="state-card state-error">下载卡片需要启用 JavaScript 才能显示，也可以直接查看 <a href="updates/latest.json">updates/latest.json</a> 或前往 <a href="#changelog">更新日志</a>。</div>
-        </noscript>
-      </div>
-    </section>
-
     <!-- ===================== 更新日志 ===================== -->
     <section class="section" id="changelog">
       <div class="container">
         <header class="section-head split-head">
           <div>
-            <span class="kicker reveal">05 — CHANGELOG · 更新日志</span>
+            <span class="kicker reveal">04 — CHANGELOG · 更新日志</span>
             <h2 class="statement-title reveal" data-delay="1">版本<span class="grad-text">更新记录</span></h2>
           </div>
           <p class="statement-lead reveal" data-delay="2">
@@ -499,7 +488,7 @@
       <div class="container">
         <header class="section-head split-head">
           <div>
-            <span class="kicker reveal">06 — FAQ · 常见问题</span>
+            <span class="kicker reveal">05 — FAQ · 常见问题</span>
             <h2 class="statement-title reveal" data-delay="1">你可能<span class="grad-text">想知道</span></h2>
           </div>
           <p class="statement-lead reveal" data-delay="2">

@@ -37,6 +37,7 @@ html[data-theme="dark"] {
   --solid: #f8f2f8;
   --solid-ink: #12040f;
   --glass: rgba(12, 4, 17, 0.5);
+  --panel: rgba(19, 7, 26, 0.8);
   --nav-bg: rgba(9, 2, 13, 0.6);
   --nav-solid: rgba(11, 3, 16, 0.9);
   --card: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
@@ -60,6 +61,7 @@ html[data-theme="light"] {
   --solid: #1b0a22;
   --solid-ink: #fdf7fb;
   --glass: rgba(255, 255, 255, 0.62);
+  --panel: rgba(255, 255, 255, 0.88);
   --nav-bg: rgba(251, 245, 249, 0.72);
   --nav-solid: rgba(251, 245, 249, 0.95);
   --card: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));

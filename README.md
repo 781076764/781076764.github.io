@@ -21,7 +21,7 @@
 
 ```
 D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
-├── index.html            # 官网首页：日蚀首屏 / 跑马灯 / 功能 Bento / 横向预览 / 快速上手 / 下载 / 更新日志 / FAQ
+├── index.html            # 官网首页：日蚀首屏（右侧下载卡片）/ 跑马灯 / 功能 Bento / 横向预览 / 快速上手 / 更新日志 / FAQ
 ├── updates.html          # 旧地址兼容页：meta refresh + 脚本跳转到首页（保留 hash）
 ├── styles.css            # 全局设计系统：明暗主题令牌、排版、导航、胶囊按钮、滚动进度、提示、通用动效
 ├── updates.css           # 页面区块样式：日蚀首屏、跑马灯、Bento 卡、粘性横向预览、灯箱、步骤、下载卡、更新日志、FAQ、页脚
@@ -54,7 +54,7 @@ D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
 | 想改什么 | 改哪里 | 怎么找 |
 | --- | --- | --- |
 | 首屏大标题、副标题、简介、按钮文案 | `index.html` 首屏 `#home` | `h1.hero-title`、`p.hero-tagline`、`p.hero-desc`、`div.hero-actions`（标题由脚本拆字入场，文字直接写在 `h1` 里即可） |
-| 首屏统计数字 `17` | `index.html` `#home` | `hero-stats`（版本与体积由 `latest.json` 自动填充）；功能区的数字改 `#features` 的 `.metrics [data-count]` |
+| 首屏底部数据条（17 / 4.6 MB / v2.20 / 发布日期） | `index.html` `#home` | `hero-stats`（版本、体积、日期由 `latest.json` 自动填充）；功能区的数字改 `#features` 的 `.metrics [data-count]` |
 | 首屏日蚀光环 | `updates.css` 第 1 节 + `index.html` 的 `div.eclipse` | 圆盘大小改 `.eclipse` 的 `width`；环的粗细与亮度改 `.eclipse` 的 `--rim`、`.eclipse-ring`、`.eclipse-bloom` |
 | 首屏的版本 / 日期 / 体积 | `updates/latest.json` | 页面用 `data-bind="version" / "date" / "size"` 自动回填；HTML 里的默认值只是加载前兜底 |
 | 功能特性 6 张卡片 | `index.html` `#features` | 每张是 `article.bento-card`：`header.b-head`（编号、图标 `<svg>`、`h3`）+ `p.b-copy` + 示意块（`pool-demo` / `hex-demo` / `tier-ladder` / `flow` / `runner-demo` / `tag-cloud`），`b-span-7` 与 `b-span-5` 控制宽度 |
@@ -63,7 +63,7 @@ D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
 | 快速上手三步与提示条 | `index.html` `#start` | `article.step-row`（01/02/03）与 `div.notice`；注意第 1 步里写死的 exe 文件名要随版本改 |
 | 常见问题 | `index.html` `#faq` | 每个问题是 `details.faq-item`，`summary` 写问题、`div.faq-body` 写答案；第一项带 `open` 默认展开 |
 | 下载卡片 / 更新日志 | `updates/latest.json`、`updates/releases.json` | 页面自动渲染，不要在 HTML 里手改卡片 |
-| 下载区标题与说明 | `index.html` `#download` 的 `section-head` | 搜索 `获取星轨助手` |
+| 首屏右侧下载卡片 | `index.html` 首屏 `aside#download` + `updates.js` | 卡片宿主是 `#latestMount[data-variant="hero"]`，由 `renderLatest` 的 hero 分支渲染：徽章日期 → 标题 → 下载按钮 + SHA-256 + 备用线路 → 更新说明（超出时内部滚动并淡出）→ 环境说明；样式在 `updates.css` 搜 `首屏右侧下载卡片`，矮屏（高 ≤860px）自动压缩、≤800px 隐藏环境说明 |
 | 主题色、渐变、字体 | `styles.css` 顶部 | `:root` 与 `html[data-theme="dark"` / `html[data-theme="light"]` 里的 `--accent`、`--accent-2`、`--gradient`、`--font-sans`；浅色主题下首屏文字反白规则在 `updates.css` 里搜 `浅色主题下日蚀` |
 | 站点标题、描述、分享图 | `index.html` `<head>` | `title`、`description`、`og:*` |
 | 页脚与数据署名 | `index.html` `<footer>` | 包含 AramHex（czgreat）CC BY-NC 4.0 署名与「与官方无关」声明，请保留 |

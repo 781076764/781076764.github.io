@@ -221,18 +221,53 @@
       data.minSupported ? '<span class="pill pill-muted">最低支持 v' + esc(data.minSupported) + "</span>" : ""
     ].join("");
 
+    var dateLine = '<span class="latest-date">发布于 ' + esc(formatDate(data.releasedAt)) + "</span>";
+    var downloadsBlock = downloads || '<div class="state-card">清单中暂无可用安装包。</div>';
+    var heroMode = latestMount.getAttribute("data-variant") === "hero";
+
+    if (heroMode) {
+      /* 首屏右侧紧凑卡片：下载按钮、校验值与备用线路在上，更新说明在下 */
+      latestMount.innerHTML = [
+        '<article class="latest-card latest-card-hero">',
+        '  <div class="latest-banner" aria-hidden="true"></div>',
+        '  <div class="latest-body">',
+        '    <div class="latest-meta">' + badges + dateLine + "</div>",
+        '    <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
+        '    <div class="download-panel" aria-label="下载">',
+        downloadsBlock,
+        "    </div>",
+        '    <div class="latest-notes">',
+        '      <div class="latest-notes-head"><span class="latest-notes-title">更新说明</span><a class="latest-notes-more" href="#changelog">全部记录 →</a></div>',
+        '      <ul class="change-list compact">' + renderChanges(data.notes) + "</ul>",
+        "    </div>",
+        '    <div class="dl-meta">' + meta + "</div>",
+        "  </div>",
+        "</article>"
+      ].join("");
+
+      var notesList = latestMount.querySelector(".latest-notes .change-list");
+      if (notesList) {
+        var syncNotesFade = function () {
+          notesList.classList.toggle("is-overflow", notesList.scrollHeight > notesList.clientHeight + 2);
+        };
+        syncNotesFade();
+        window.addEventListener("resize", syncNotesFade);
+      }
+      return;
+    }
+
     latestMount.innerHTML = [
       '<article class="latest-card">',
       '  <div class="latest-banner" aria-hidden="true"></div>',
       '  <div class="latest-body">',
       '    <div class="latest-main">',
-      '      <div class="latest-meta">' + badges + '<span class="latest-date">发布于 ' + esc(formatDate(data.releasedAt)) + "</span></div>",
+      '      <div class="latest-meta">' + badges + dateLine + "</div>",
       '      <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
       '      <ul class="change-list">' + renderChanges(data.notes) + "</ul>",
       "    </div>",
       '    <aside class="download-panel" aria-label="下载">',
       "      <h3>下载单文件版</h3>",
-      downloads || '<div class="state-card">清单中暂无可用安装包。</div>',
+      downloadsBlock,
       '      <div class="dl-meta">' + meta + "</div>",
       "    </aside>",
       "  </div>",
