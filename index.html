@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>林一舟 · 前端开发工程师 / 个人主页</title>
+  <meta name="description" content="林一舟的个人主页：前端开发工程师，专注 Web 体验、交互设计与开源。" />
+  <meta name="theme-color" content="#080c1a" />
+
+  <!-- 社交分享卡片（替换成上线后的完整地址） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="林一舟 · 前端开发工程师" />
+  <meta property="og:description" content="专注 Web 体验、交互设计与开源的个人主页。" />
+  <meta property="og:url" content="https://781076764.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%2338d6c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='Arial, Helvetica, sans-serif' font-weight='700'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- 首屏前同步主题，避免闪烁 -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        d.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ===================== 顶部导航 ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="回到首页">
+        <!-- 替换：姓名缩写 -->
+        <span class="brand-mark" aria-hidden="true">LY</span>
+        <!-- 替换：姓名 -->
+        <span class="brand-name">林一舟</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="主导航">
+        <a href="#about">关于</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目</a>
+        <a href="#experience">经历</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primaryNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== 首屏 Hero ===================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>目前开放新的合作机会</span>
+
+          <!-- 替换：姓名 -->
+          <h1 class="reveal" data-delay="1">你好，我是<br /><span class="grad-text">林一舟</span></h1>
+
+          <p class="hero-role reveal" data-delay="2">前端开发工程师 · 交互体验爱好者</p>
+
+          <p class="hero-desc reveal" data-delay="3">
+            我专注于把想法变成流畅、好看又好用的 Web 产品。喜欢干净的代码、
+            克制的设计与恰到好处的动效，也在持续维护一些开源项目。
+          </p>
+
+          <div class="hero-cta reveal" data-delay="4">
+            <a class="btn btn-primary" href="#projects">
+              查看我的项目
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">
+              联系我
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+            </a>
+          </div>
+
+          <div class="hero-stats reveal" data-delay="5">
+            <div><strong><em>3+</em></strong><span>年开发经验</span></div>
+            <div><strong><em>12+</em></strong><span>完成的项目</span></div>
+            <div><strong><em>8</em></strong><span>开源仓库</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="3" aria-hidden="true">
+          <div class="avatar-ring">
+            <!-- 替换：姓名缩写 -->
+            <div class="avatar">LY</div>
+          </div>
+          <span class="float-chip chip-1">TypeScript</span>
+          <span class="float-chip chip-2">React / Vue</span>
+          <span class="float-chip chip-3">UI Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 关于 ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="kicker">01 · 关于我</span>
+          <h2>写代码的人，也在意代码之外的细节</h2>
+          <p>简单介绍一下我自己，以及我平时在关注什么。</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <!-- 替换：个人简介 -->
+            <p>
+              我是 <strong>林一舟</strong>，一名常驻杭州的前端开发工程师。过去几年里，
+              我参与过从 0 到 1 的产品搭建，也做过大型项目的性能优化与体验升级，
+              擅长在<strong>设计还原度</strong>与<strong>工程可维护性</strong>之间找到平衡。
+            </p>
+            <p>
+              工作之外，我喜欢写点小工具、整理技术笔记，也乐于参与开源社区。
+              我相信好的产品来自对细节的耐心——一个页面加载快 200ms、
+              一个按钮的反馈更自然，用户都能感受到。
+            </p>
+            <p>
+              如果你有有趣的项目或者想一起做点什么，欢迎随时找我聊聊。
+            </p>
+          </div>
+
+          <aside class="facts reveal" data-delay="1" aria-label="个人信息速览">
+            <div class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div><small>所在城市</small><span class="val">中国 · 杭州</span></div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+              </span>
+              <div><small>当前状态</small><span class="val">开放合作 / 可远程</span></div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+              </span>
+              <!-- 替换：邮箱 -->
+              <div><small>邮箱</small><span class="val">hello@example.com</span></div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"></path><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"></path></svg>
+              </span>
+              <div><small>平时爱好</small><span class="val">摄影、徒步、手冲咖啡</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 技能 ===================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="kicker">02 · 技能栈</span>
+          <h2>我常用的工具与技术</h2>
+          <p>覆盖从界面到部署的完整链路，能独立负责一个前端项目从设计稿到上线的全过程。</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"></path></svg>
+              </span>
+              前端开发
+            </h3>
+            <p class="hint">把设计稿还原成像素级、流畅且可访问的界面。</p>
+            <div class="tags">
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+              <span class="tag">Vue 3</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Tailwind CSS</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-delay="1">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>
+              </span>
+              工程与后端
+            </h3>
+            <p class="hint">让项目可持续迭代、稳定上线、方便协作。</p>
+            <div class="tags">
+              <span class="tag">Node.js</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Express</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Docker</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-delay="2">
+            <h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"></path><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="m2 2 7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+              </span>
+              设计与协作
+            </h3>
+            <p class="hint">在设计与代码之间搭桥，让交付更顺畅。</p>
+            <div class="tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Design Tokens</span>
+              <span class="tag">交互设计</span>
+              <span class="tag">Git 工作流</span>
+              <span class="tag">技术写作</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 项目 ===================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="kicker">03 · 精选项目</span>
+          <h2>近期做过的一些东西</h2>
+          <p>以下项目大多是业余时间完成的，代码与演示链接都可以在卡片右上角找到（替换成你的真实链接）。</p>
+        </header>
+
+        <div class="filter-bar reveal" role="group" aria-label="项目分类筛选">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web 应用</button>
+          <button class="filter-btn" type="button" data-filter="oss" aria-pressed="false">开源工具</button>
+          <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">设计 / 其他</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 项目 1 -->
+          <article class="project-card reveal" data-cat="oss">
+            <div class="proj-top">
+              <span class="proj-icon" aria-hidden="true">N</span>
+              <!-- 替换：项目链接 -->
+              <a class="proj-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="查看 Nebula UI 项目">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </div>
+            <h3>Nebula UI</h3>
+            <p>一套轻量、暗色优先的组件库，内置 30+ 常用组件与完整的设计 Token，支持按需引入与主题定制。</p>
+            <div class="proj-tags"><span>TypeScript</span><span>Vite</span><span>组件库</span></div>
+          </article>
+
+          <!-- 项目 2 -->
+          <article class="project-card reveal" data-delay="1" data-cat="web">
+            <div class="proj-top">
+              <span class="proj-icon" aria-hidden="true">F</span>
+              <a class="proj-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="查看 FlowBoard 项目">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </div>
+            <h3>FlowBoard</h3>
+            <p>可视化流程编辑器，支持拖拽连线、撤销重做、自动布局与 JSON 导入导出，适合搭建审批流与思维导图。</p>
+            <div class="proj-tags"><span>React</span><span>Canvas</span><span>状态机</span></div>
+          </article>
+
+          <!-- 项目 3 -->
+          <article class="project-card reveal" data-delay="2" data-cat="web">
+            <div class="proj-top">
+              <span class="proj-icon" aria-hidden="true">P</span>
+              <a class="proj-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="查看 PixNote 项目">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </div>
+            <h3>PixNote</h3>
+            <p>纯浏览器端的图片标注与压缩工具，所有处理都在本地完成，支持马赛克、箭头、文字与批量导出。</p>
+            <div class="proj-tags"><span>Vue 3</span><span>IndexedDB</span><span>PWA</span></div>
+          </article>
+
+          <!-- 项目 4 -->
+          <article class="project-card reveal" data-cat="oss">
+            <div class="proj-top">
+              <span class="proj-icon" aria-hidden="true">G</span>
+              <a class="proj-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="查看 GitPulse 项目">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </div>
+            <h3>GitPulse</h3>
+            <p>GitHub 仓库数据看板，自动生成贡献热力图、语言分布与 Star 增长曲线，一条命令即可生成分享卡片。</p>
+            <div class="proj-tags"><span>Node.js</span><span>GitHub API</span><span>数据可视化</span></div>
+          </article>
+
+          <!-- 项目 5 -->
+          <article class="project-card reveal" data-delay="1" data-cat="design">
+            <div class="proj-top">
+              <span class="proj-icon" aria-hidden="true">M</span>
+              <a class="proj-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="查看 Mun Design System 项目">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </div>
+            <h3>Mun Design System</h3>
+            <p>为中型团队设计的设计系统，包含色彩、字体、间距规范与 Figma 组件库，配套可查阅的在线文档站。</p>
+            <div class="proj-tags"><span>Design Tokens</span><span>Figma</span><span>文档站</span></div>
+          </article>
+
+          <!-- 项目 6 -->
+          <article class="project-card reveal" data-delay="2" data-cat="design">
+            <div class="proj-top">
+              <span class="proj-icon" aria-hidden="true">T</span>
+              <a class="proj-link" href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="查看 Tide Weather 项目">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+            </div>
+            <h3>Tide Weather</h3>
+            <p>一款主打极简视觉的天气小程序，用动态渐变天空呈现天气变化，曾获社区设计评选周榜第一。</p>
+            <div class="proj-tags"><span>小程序</span><span>动效</span><span>渐变设计</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 经历 ===================== -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="kicker">04 · 经历</span>
+          <h2>一路走来的几个阶段</h2>
+          <p>按时间倒序排列，替换成你的工作或学习经历。</p>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <div class="tl-time">2024 — 至今</div>
+            <h3>高级前端开发工程师</h3>
+            <div class="tl-org">某科技公司 · 效率工具团队</div>
+            <p>负责核心产品的前端架构与组件库建设，主导首屏性能优化（LCP 降低 45%），并推动设计系统在 4 条产品线落地。</p>
+          </li>
+          <li class="tl-item reveal" data-delay="1">
+            <div class="tl-time">2022 — 2024</div>
+            <h3>前端开发工程师</h3>
+            <div class="tl-org">某互联网公司 · 增长与营销团队</div>
+            <p>参与活动页搭建平台与低代码编辑器开发，沉淀 20+ 可复用模板；负责项目工程化改造，构建耗时缩短 60%。</p>
+          </li>
+          <li class="tl-item reveal" data-delay="2">
+            <div class="tl-time">2021 — 2022</div>
+            <h3>实习 · 前端开发 / UI 设计</h3>
+            <div class="tl-org">某创业团队</div>
+            <p>从零参与产品官网与后台管理系统的设计与实现，第一次体会到“设计 + 代码”打通后的乐趣。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 联系 ===================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="kicker center">05 · 联系我</span>
+          <h2>一起做点有意思的东西</h2>
+          <p>无论是项目合作、技术交流，还是只是想打个招呼，都欢迎给我发邮件，我通常会在 24 小时内回复。</p>
+
+          <div class="contact-actions">
+            <!-- 替换：邮箱 -->
+            <a class="btn btn-primary" href="mailto:hello@example.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+              发送邮件
+            </a>
+            <button class="btn btn-ghost" id="copyEmail" type="button" data-email="hello@example.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+              复制邮箱
+            </button>
+          </div>
+
+          <div class="socials">
+            <!-- 替换：社交链接 -->
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.96.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+            </a>
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="技术博客">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </a>
+            <a href="mailto:hello@example.com" aria-label="邮箱">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> 林一舟 · 用 HTML / CSS / JS 手写构建</span>
+      <span><a href="updates.html">软件下载与更新日志</a> · 托管于 GitHub Pages</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 替换：软件名称 -->
+  <title>下载与更新日志 · Nebula Desktop</title>
+  <meta name="description" content="Nebula Desktop 最新版本下载与历史更新日志。" />
+  <meta name="theme-color" content="#080c1a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c8cff'/%3E%3Cstop offset='1' stop-color='%2338d6c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='Arial, Helvetica, sans-serif' font-weight='700'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="updates.css" />
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        d.setAttribute("data-theme", saved || (prefersLight ? "light" : "dark"));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="updates-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ===================== 顶部导航 ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="返回个人主页">
+        <span class="brand-mark" aria-hidden="true">LY</span>
+        <span class="brand-name">林一舟</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="页面导航">
+        <a href="#latest">下载</a>
+        <a href="#changelog">更新日志</a>
+        <a href="index.html">个人主页</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primaryNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== 页头 + 最新版本 ===================== -->
+    <section class="updates-hero" id="latest">
+      <div class="container">
+        <header class="updates-head reveal">
+          <span class="kicker">SOFTWARE UPDATES</span>
+          <h1>下载与更新日志</h1>
+          <p>
+            Windows 桌面客户端的最新安装包与版本说明。客户端启动时会自动读取
+            <code>updates/latest.json</code> 检查更新，也可以在这里手动下载。
+          </p>
+        </header>
+
+        <div id="latestMount" class="latest-mount" aria-live="polite">
+          <div class="state-card">正在读取版本清单…</div>
+        </div>
+
+        <noscript>
+          <div class="state-card state-error">更新日志需要启用 JavaScript 才能显示，也可以直接查看 <a href="updates/releases.json">updates/releases.json</a>。</div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================== 历史版本 ===================== -->
+    <section class="section section-alt updates-section" id="changelog">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="kicker">CHANGELOG</span>
+          <h2>历史版本</h2>
+          <p>按发布时间倒序排列，旧版本保留最近的若干个，更早的版本请前往 GitHub Releases 下载。</p>
+        </header>
+
+        <div id="changelogMount" class="changelog-list" aria-live="polite">
+          <div class="state-card">正在读取更新日志…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 接入说明 ===================== -->
+    <section class="section updates-section">
+      <div class="container">
+        <div class="manifest-note reveal">
+          <div class="manifest-note-text">
+            <h3>自动更新是怎么工作的</h3>
+            <p>
+              客户端请求 <code>updates/latest.json</code> 并比较版本号：低于 <code>minSupported</code>
+              或 <code>mandatory</code> 为 <code>true</code> 时必须更新。下载完成后先校验
+              <code>sha256</code>，再交给安装程序静默安装（NSIS 为 <code>/S</code>，Inno Setup 为
+              <code>/VERYSILENT</code>）。GitHub Pages 的 CDN 缓存约 10 分钟，请求清单时在地址后追加时间戳参数即可绕过。
+            </p>
+          </div>
+          <div class="manifest-actions">
+            <a class="btn btn-ghost" href="updates/latest.json" target="_blank" rel="noopener">查看 latest.json</a>
+            <button class="btn btn-ghost" id="copyManifestUrl" type="button" data-url="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+              复制清单地址
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> 林一舟 · 用 HTML / CSS / JS 手写构建</span>
+      <span><a href="index.html">返回个人主页</a> · 托管于 GitHub Pages</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script src="updates.js"></script>
+</body>
+</html>
