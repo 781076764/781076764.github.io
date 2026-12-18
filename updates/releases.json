@@ -3,6 +3,39 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.23",
+                         "date":  "2026-12-19",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "优化：启动器字体加粗与字号微调：启动器全局字体统一加粗并略微增大字号，同步微调卡片与底部栏排版间距，进一步提升亚克力背景下的文字清晰度与易读性。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe"
+                                                                        ],
+                                                            "size":  4869632,
+                                                            "sha256":  "ec3baeded2e090553213b501100cce4011823e1f2d292936c6cdbb049ac9e9c1"
+                                                        }
+                                    }
+                     },
+                     {
+                         "version":  "2.22",
+                         "date":  "2026-12-19",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "调整：内置插件版本展示与升级提示：启动器「客户端增强助手」标题旁显示当前已安装的客户端内置插件版本号；启动器同步更新内置插件时，在底部状态栏中间提示「已将客户端内置插件升级为vX.XX」。",
+                                         "新增：启动器字体清晰度重构：改为按物理 DPI 像素尺寸创建字体、所有文字绘制对齐整数物理像素并设置 TextContrast=1，同时加深次要文字对比度，消除高分屏与常规屏下的文字发虚问题。",
+                                         "新增：窗口过渡动画：启动器打开、从托盘恢复、最小化至托盘与关闭窗口新增平滑淡入淡出与轻位移过渡动画（保持 Acrylic 亚克力透明无闪烁）。"
+                                     ]
+                     },
+                     {
                          "version":  "2.21",
                          "date":  "2026-12-19",
                          "mandatory":  false,
@@ -10,20 +43,7 @@
                          "changes":  [
                                          "修复：局内海克斯浮窗置顶强化与换大区诊断加固：Badge.cs 每次刷新调用 SetWindowPos(HWND_TOPMOST, SWP_NOACTIVATE) 防止切换大区或窗口模式后浮窗被游戏窗口覆盖；Watch.cs 新增窗口句柄/样式附加与异常日志，并将 watch.log 去重扩容至 200 行。",
                                          "新增：启动器底部栏改版：版本号徽章由左上角移至右下角，新增手动「检查更新 / 立即更新 / 重试更新」按钮，并在左侧常驻显示「当前已是最新版本 / 正在检查更新 / 发现新版本」等版本状态文字。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe"
-                                                                        ],
-                                                            "size":  4865024,
-                                                            "sha256":  "204967456018d343196b0785d055913bafd38d2a8c714b032de561a350611dde"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.20",

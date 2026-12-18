@@ -2,26 +2,25 @@
     "schema":  1,
     "app":  "星轨助手",
     "channel":  "stable",
-    "version":  "2.21",
-    "releasedAt":  "2026-12-19T04:54:32+08:00",
+    "version":  "2.23",
+    "releasedAt":  "2026-12-19T05:30:45+08:00",
     "mandatory":  false,
     "minSupported":  "2.0",
     "notesUrl":  "https://lyz0613.cc.cd/",
     "notes":  [
-                  "修复：局内海克斯浮窗置顶强化与换大区诊断加固：Badge.cs 每次刷新调用 SetWindowPos(HWND_TOPMOST, SWP_NOACTIVATE) 防止切换大区或窗口模式后浮窗被游戏窗口覆盖；Watch.cs 新增窗口句柄/样式附加与异常日志，并将 watch.log 去重扩容至 200 行。",
-                  "新增：启动器底部栏改版：版本号徽章由左上角移至右下角，新增手动「检查更新 / 立即更新 / 重试更新」按钮，并在左侧常驻显示「当前已是最新版本 / 正在检查更新 / 发现新版本」等版本状态文字。"
+                  "优化：启动器字体加粗与字号微调：启动器全局字体统一加粗并略微增大字号，同步微调卡片与底部栏排版间距，进一步提升亚克力背景下的文字清晰度与易读性。"
               ],
     "assets":  {
                    "windows-x64":  {
-                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
+                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
                                        "mirrors":  [
-                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
-                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe"
+                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe",
+                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.23.exe"
                                                    ],
-                                       "size":  4865024,
-                                       "sha256":  "204967456018d343196b0785d055913bafd38d2a8c714b032de561a350611dde",
+                                       "size":  4869632,
+                                       "sha256":  "ec3baeded2e090553213b501100cce4011823e1f2d292936c6cdbb049ac9e9c1",
                                        "installer":  "portable",
                                        "silentArgs":  ""
                                    }
