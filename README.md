@@ -1,103 +1,120 @@
-# 个人主页 + 软件更新页 · 维护手册
+# 星轨助手官网 · 维护手册
 
-零依赖、零构建的静态站点：纯 HTML / CSS / JS 手写，推送到 GitHub 即自动发布到 GitHub Pages。这份 README 面向**以后回来改东西**：先看「日常更新三步走」和「高频改动速查」，发布软件版本看「发布新版本」，出问题看「常见问题」。
+星轨助手（英雄联盟客户端增强助手）的官网与下载页。纯静态 HTML / CSS / JS，零依赖零构建，推送到 GitHub 即自动发布到 GitHub Pages。首页同时承担「产品介绍 + 下载 + 更新日志」，版本数据来自 `updates/*.json`，安装包放在 `downloads/`。
 
 ## 线上地址
 
 | 内容 | 地址 |
 | --- | --- |
-| 个人主页 | https://781076764.github.io/ |
-| 软件下载与更新日志页 | https://781076764.github.io/updates.html |
+| 官网首页（下载 / 更新日志） | https://781076764.github.io/ |
 | 客户端读取的最新版本清单 | https://781076764.github.io/updates/latest.json |
+| 更新日志数据源 | https://781076764.github.io/updates/releases.json |
+| 当前安装包下载地址 | https://781076764.github.io/downloads/LOL星轨助手2.11.exe |
 | GitHub 仓库（`main` 分支根目录发布） | https://github.com/781076764/781076764.github.io |
 | 构建/发布记录 | https://github.com/781076764/781076764.github.io/actions |
 
-## 日常更新三步走
+> 旧地址 `/updates.html` 仍然可用，它是一个立即跳转到首页的过渡页。
 
-```bash
-# 在项目根目录（本 README 所在目录）执行
+## 目录结构
 
-# 1. 改完文件后先本地预览（见下方「本地预览」），确认没问题
-
-# 2. 提交
-git add -A
-git commit -m "update: 更新项目经历"
-
-# 3. 推送，1–2 分钟后自动发布
-git push
+```
+.
+├── index.html            # 官网首页：首屏 / 功能特性 / 界面预览 / 快速上手 / 下载 / 更新日志 / FAQ
+├── updates.html          # 旧地址兼容页：meta refresh + 脚本跳转到首页（保留 hash）
+├── styles.css            # 公共样式：主题变量、导航、按钮、首屏基础布局、页脚、动效
+├── updates.css           # 官网专属样式：首屏截图、功能卡、预览墙、灯箱、步骤卡、下载卡、更新日志、FAQ
+├── script.js             # 公共交互：主题切换、移动菜单、滚动出现动画、导航高亮
+├── updates.js            # 官网数据与交互：渲染 latest/releases、首屏版本绑定、图片灯箱、复制
+├── updates/
+│   ├── latest.json       # 给客户端和首页下载卡片读的「最新版本清单」
+│   └── releases.json     # 更新日志页读的「历史版本数组」（倒序，第一项为最新）
+├── assets/
+│   ├── star.png          # 品牌图标（导航 logo、favicon 回退）
+│   ├── header.png        # 星空横幅（下载卡片顶部背景）
+│   └── screenshots/      # 界面预览截图（8 张，源文件来自软件目录 ui-work/preview）
+├── downloads/
+│   └── LOL星轨助手2.11.exe   # 当前提供下载的单文件版（4.6 MB）
+├── favicon.ico           # 站点图标
+├── .nojekyll             # 跳过 Jekyll，原样发布
+├── .gitignore            # 忽略 .workbuddy/、_check/ 等
+└── README.md             # 本手册
 ```
 
-发布后验证：打开对应页面强制刷新（`Ctrl + F5`），或命令行看状态码：
+素材来源（软件目录 `D:\星轨助手\`，只读取复制，未改动原目录）：
 
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://781076764.github.io/
-curl -s -o /dev/null -w "%{http_code}\n" https://781076764.github.io/updates.html
-curl -s "https://781076764.github.io/updates/latest.json?t=$(date +%s)"
-```
+- 截图：`编译后文件/ui-work/preview/`（`bench.png → panel.png`、`hex-integrated.jpg → hex-recommend.jpg`、`hex-ranking.jpg`、`team.png`、`social.png`、`settings.png`、`dock.png`、`launcher.png`）
+- 图标与横幅：`编译后文件/ui-work/art/star.png`、`star.ico → favicon.ico`、`header.png`
+- 安装包：`编译后文件/LOL星轨助手2.11.exe`
+- 文案来源：`D:\星轨助手\CHANGELOG.md` 与 `编译后文件/README.md`
 
-> 不需要再动仓库的 Pages 设置，也不需要手动触发构建。若推送后 5 分钟仍没变化，去仓库的 **Actions** 页看 `pages build and deployment` 是否失败，或到 **Settings → Pages** 确认 Source 仍为 `Deploy from a branch` → `main` → `/ (root)`。
-
-## 高频改动速查
-
-所有页面文字都在 HTML 里直接改，不需要编译。用编辑器的全局搜索定位最快。
+## 日常修改速查
 
 | 想改什么 | 改哪里 | 怎么找 |
 | --- | --- | --- |
-| 姓名、缩写、站点标题 | `index.html`、`updates.html` | 搜索 `林一舟`（导航、首屏、关于、联系、页脚、`<title>`、`og:*`）和 `LY`（导航 logo、首屏头像、更新页 logo）；标题里的 `L`/`N` 是 favicon 里的字母 |
-| 首屏职位、简介、3 个数字 | `index.html` Hero 区 | 搜索 `hero-role`、`hero-desc`、`hero-stats` |
-| 首屏右侧浮动标签 | `index.html` Hero 区末尾 | 搜索 `float-chip`（`chip-1/2/3`） |
-| 关于我、右侧信息卡 | `index.html` `#about` | 搜索 `关于我`、`facts` |
-| 技能分组与标签 | `index.html` `#skills` | 每张卡是 `article.skill-card`，标签是 `<span class="tag">`，增删即可 |
-| 项目卡片 | `index.html` `#projects` | 复制一整块 `<article class="project-card" data-cat="...">…</article>`；`data-cat` 取 `web` / `oss` / `design`，对应筛选按钮的 `data-filter`；链接在 `a.proj-link` 的 `href` |
-| 工作/学习经历 | `index.html` `#experience` | 每段是 `li.tl-item`，按时间倒序排，复制一整块修改 |
-| 邮箱 | `index.html` | 搜索 `hello@example.com` 全部替换，共 4 处：信息卡文本、联系区「发送邮件」按钮、复制按钮的 `data-email`、社交栏邮箱图标；更新页无邮箱 |
-| 社交图标链接 | `index.html` `#contact` | `div.socials` 里的 3 个 `<a>`（GitHub / 博客 / 邮箱） |
-| 主题色、字体 | `styles.css` 顶部 | `:root` 里的 `--accent`、`--accent-2`、`--gradient`、`--font-sans`；浅色主题变量在 `html[data-theme="light"]` |
-| 更新页文案、软件名 | `updates.html` | 搜索 `Nebula Desktop`；首页页脚入口是 `index.html` 里的 `href="updates.html"` |
-| 首页导航增删项 | `index.html` 的 `nav#primaryNav` | 每项 `<a href="#区块id">文字</a>`，`#区块id` 必须与对应 `<section id="...">` 一致，否则滚动高亮不生效 |
-| 项目卡片渐变图标字母 | `index.html` | 项目卡片里的 `<span class="proj-icon">N</span>`，改单个大写字母即可 |
+| 首屏大标题、副标题、简介、按钮文案 | `index.html` 首屏 `#home` | `hero-copy` 里的 `h1`、`hero-role`、`hero-desc`、`hero-cta` |
+| 首屏统计数字 `17` | `index.html` `#home` | `hero-stats`（另外两项由 `latest.json` 自动填充） |
+| 首屏的版本 / 日期 / 体积 | `updates/latest.json` | 页面用 `data-bind="version" / "date" / "size"` 自动回填；HTML 里的默认值只是加载前兜底 |
+| 功能特性 6 张卡片 | `index.html` `#features` | 每张是 `article.feature-card`：图标 `<svg>` + `h3` + `p`，复制整块即可增删 |
+| 界面预览截图与说明 | `assets/screenshots/` + `index.html` `#gallery` | 换图保持文件名即可；或改 `figure.gallery-item` 里的 `img src/alt`、按钮 `data-caption`、`figcaption` |
+| 快速上手三步与提示条 | `index.html` `#start` | `article.step-card`（01/02/03）与 `div.notice`；注意第 1 步里写死的 exe 文件名要随版本改 |
+| 常见问题 | `index.html` `#faq` | 每个问题是 `details.faq-item`，`summary` 写问题、`div.faq-body` 写答案；第一项带 `open` 默认展开 |
+| 下载卡片 / 更新日志 | `updates/latest.json`、`updates/releases.json` | 页面自动渲染，不要在 HTML 里手改卡片 |
+| 下载区标题与说明 | `index.html` `#download` 的 `section-head` | 搜索 `获取星轨助手` |
+| 主题色、渐变、字体 | `styles.css` 顶部 | `:root` 的 `--accent`、`--accent-2`、`--gradient`、`--font-sans` |
+| 站点标题、描述、分享图 | `index.html` `<head>` | `title`、`description`、`og:*` |
+| 页脚与数据署名 | `index.html` `<footer>` | 包含 AramHex（czgreat）CC BY-NC 4.0 署名与「与官方无关」声明，请保留 |
 
-## 本地预览
+本地预览：
 
 ```bash
-# 方式一：Python（推荐）
 python -m http.server 8000
-# 浏览器打开 http://localhost:8000/ 和 http://localhost:8000/updates.html
-
-# 方式二：Node
-npx serve .
+# 打开 http://localhost:8000/ ；直接双击 index.html 会因为浏览器限制读不到 JSON
 ```
 
-- 首页 `index.html` 可以直接双击打开；**更新页 `updates.html` 必须通过 HTTP 服务访问**，因为它用 `fetch` 读取 `updates/*.json`，用 `file://` 双击打开会被浏览器拦截并显示「无法读取版本清单」。
-- 改完 JSON 后先用 `python -m json.tool updates/latest.json` 检查语法，再刷新页面（`Ctrl + F5` 跳过缓存）。
-- 本地预览服务器只用于看效果，不需要提交或关闭远程任何东西。
+修改 JSON 后先检查语法再刷新页面（`Ctrl + F5`）：
 
-## 发布软件新版本（Windows）
+```bash
+python -m json.tool updates/latest.json > /dev/null && python -m json.tool updates/releases.json > /dev/null && echo "JSON OK"
+```
 
-客户端读 `updates/latest.json` 检查更新；`updates.html` 读 `updates/latest.json` 显示最新版本卡、读 `updates/releases.json` 显示历史版本列表。所以**发布一个版本 = 上传安装包到 GA Release + 改两个 JSON + 推送**。
+## 发布新版本
 
-1. 构建安装包，在软件仓库创建 Release（标签如 `v1.4.2`），把 exe 上传为附件。安装包不要放进本仓库（Pages 站点建议不超过 1GB，Release 单文件上限 2GB 且不占站点配额）。
-2. 在 Windows PowerShell 算出真实哈希与大小（**当前 JSON 里的 sha256 是占位值，必须替换**）：
+发版 = **构建 → 替换 `downloads/` 里的 exe → 改两个 JSON → 改页面里写死的版本号 → 推送**。
+
+1. **构建**：在 `D:\星轨助手\源码\` 双击 `一键打包.bat`，或运行
 
    ```powershell
-   Get-FileHash .\NebulaDesktop-1.4.2-x64-setup.exe -Algorithm SHA256
-   (Get-Item .\NebulaDesktop-1.4.2-x64-setup.exe).Length
-   Get-FileHash .\NebulaDesktop-1.4.2-arm64-setup.exe -Algorithm SHA256
-   (Get-Item .\NebulaDesktop-1.4.2-arm64-setup.exe).Length
+   powershell -NoProfile -ExecutionPolicy Bypass -File D:\星轨助手\源码\build-all-in-one.ps1
    ```
 
-3. 改 `updates/latest.json`：
+   成品输出到 `D:\星轨助手\编译后文件\LOL星轨助手<版本号>.exe`。如果版本号有变，按 `CHANGELOG.md` 约定同步 `package.json` 的 `displayVersion` 与启动器徽章。
+
+2. **替换安装包**：把新 exe 复制到本仓库 `downloads/`，删除旧 exe（仓库只保留当前版本；历史版本靠 `releases.json` 记录，不再提供下载）。
+
+   ```bash
+   cp "D:/星轨助手/编译后文件/LOL星轨助手2.12.exe" downloads/
+   git rm -q "downloads/LOL星轨助手2.11.exe"   # 旧版本
+   ```
+
+3. **算真实哈希与大小**（PowerShell）：
+
+   ```powershell
+   Get-FileHash .\LOL星轨助手2.12.exe -Algorithm SHA256
+   (Get-Item .\LOL星轨助手2.12.exe).Length
+   ```
+
+4. **更新 `updates/latest.json`**（完整示例，把版本号、日期、说明、哈希、大小换成真实值）：
 
    ```json
    {
      "schema": 1,
-     "app": "Nebula Desktop",
+     "app": "星轨助手",
      "channel": "stable",
-     "version": "1.4.3",
-     "releasedAt": "2027-01-10T10:00:00+08:00",
+     "version": "2.12",
+     "releasedAt": "2027-01-10T12:00:00+08:00",
      "mandatory": false,
-     "minSupported": "1.2.0",
-     "notesUrl": "https://781076764.github.io/updates.html",
+     "minSupported": "2.0",
+     "notesUrl": "https://781076764.github.io/",
      "notes": [
        "新增：……",
        "修复：……",
@@ -105,151 +122,126 @@ npx serve .
      ],
      "assets": {
        "windows-x64": {
-         "url": "https://github.com/781076764/<软件仓库>/releases/download/v1.4.3/<安装包文件名>.exe",
-         "size": 48213248,
+         "url": "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.12.exe",
+         "size": 4844032,
          "sha256": "<Get-FileHash 得到的 64 位十六进制>",
-         "installer": "nsis",
-         "silentArgs": "/S"
+         "installer": "portable",
+         "silentArgs": ""
        }
      }
    }
    ```
 
-   `notes` 每条以 `新增：` / `修复：` / `优化：` / `安全：` / `调整：` 开头时，更新页会自动加彩色标签；其他前缀按普通文本显示。
+   - `url` 里的中文文件名要做百分号编码。新版本号只需把 `2.11` 换成 `2.12`（其余 `LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B` 不变），也可以用命令生成：
 
-4. 在 `updates/releases.json` 的 `releases` 数组**最前面**插入一条新版本记录（字段：`version`、`date`（`YYYY-MM-DD`）、`mandatory`、`minSupported`、`changes`、`assets`），与 `latest.json` 保持一致。页面里的「最新」标签取数组第一项；历史版本只留最近几个即可，更早的删掉或只留记录。
+     ```bash
+     python -c "import urllib.parse;print('https://781076764.github.io/downloads/'+urllib.parse.quote('LOL星轨助手2.12.exe'))"
+     ```
 
-5. 提交推送（消息建议带版本号）：
+   - `notes` 每条以 `新增：` / `修复：` / `优化：` / `安全：` / `调整：` 开头时，页面会自动加彩色标签。
+   - `installer` 可选 `portable`（单文件版，当前使用）、`nsis`、`inno`、`zip`，只影响页面文案。
+
+5. **更新 `updates/releases.json`**：在 `releases` 数组**最前面**插入新版本记录（`version`、`date`、`mandatory`、`minSupported`、`changes`、`assets`）；上一版记录删掉 `assets`（页面会自动显示「旧版本安装包不再提供下载」）。`latest.json` 的 `notes` 建议与数组第一项的 `changes` 保持一致。
+
+6. **改页面里写死的版本号**：在 `index.html` 搜索 `2.11`——
+   - 快速上手第 1 步里的 `LOL星轨助手2.11.exe` → 新文件名；
+   - 首屏 `data-bind` 的兜底默认值（`v2.11`、`2026年12月18日`、`4.6 MB`）→ 新值（可选，JS 加载成功后会被 `latest.json` 覆盖）。
+
+7. **检查并推送**：
 
    ```bash
    python -m json.tool updates/latest.json > /dev/null && python -m json.tool updates/releases.json > /dev/null && echo "JSON OK"
-   git add updates && git commit -m "release: v1.4.3" && git push
+   git add -A
+   git commit -m "release: v2.12"
+   git push
    ```
 
-6. 线上验证：
+8. **线上验证**（推送后等 1–2 分钟）：
 
    ```bash
    curl -s "https://781076764.github.io/updates/latest.json?t=$(date +%s)"
+   curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.12.exe"
    ```
 
-   确认返回的是新版本号、真实 sha256 和可访问的 URL，再打开 `https://781076764.github.io/updates.html` 强制刷新检查。
+   确认清单是新版本、安装包返回 200 且大小一致；再打开首页强制刷新，看下载卡片与更新日志是否更新。
 
 ### 强制更新怎么设
 
-- **单个版本强制**：把该版本（`latest.json` 和 `releases.json` 中）的 `mandatory` 设为 `true`，客户端不得跳过。
-- **某条线以下全部强制**：把 `minSupported` 调高（如 `"1.3.0"`），本地版本低于它的客户端即使 `mandatory: false` 也必须更新。
-- 客户端判定逻辑：`本地版本 < version` 才提示；`本地版本 < minSupported` 或 `mandatory === true` 时隐藏「稍后 / 忽略」。
-
-### latest.json 字段说明
-
-| 字段 | 含义 |
-| --- | --- |
-| `schema` | 清单格式版本，当前为 `1`，结构不兼容变更时递增 |
-| `app` / `channel` | 软件名；发布渠道（`stable` / `beta`），可供客户端区分 |
-| `version` | 最新版本号，严格使用 `主版本.次版本.修订号`（semver），不要带 `v` 前缀 |
-| `releasedAt` | 发布时间（ISO 8601，带时区） |
-| `mandatory` | `true` 时所有旧版本都必须更新 |
-| `minSupported` | 低于此版本强制更新 |
-| `notesUrl` | 更新日志页地址 |
-| `notes` | 更新说明数组，显示在最新版本卡片里 |
-| `assets.<平台>` | 安装包信息：`url` 下载地址、`size` 字节数、`sha256` 校验值、`installer`（`nsis` / `inno`）、`silentArgs`（NSIS `/S`，Inno `/VERYSILENT /NORESTART`） |
-
-### 客户端接入要点（给写客户端时对照）
-
-- 请求清单用 `GET .../updates/latest.json?t=<当前毫秒时间戳>`，绕开 GitHub Pages 约 10 分钟的 CDN 缓存；启动检查一次，之后每 24 小时一次，失败静默重试。
-- 下载到 `%TEMP%`，算 SHA-256 与清单 `sha256` 比对，不一致就删文件报错；更严格可对安装包做代码签名（signtool）并验签。
-- 安装：静默参数执行安装器，等进程退出后重启自身；需管理员权限时提权；升级前提醒保存工作。
-- 当前**还没有**客户端检查更新代码，只有清单与下载页。以后要写客户端（C# / C++ / Python / Electron 等）时按上面三步实现即可。
+- 单个版本强制：把该版本（`latest.json` 与 `releases.json` 中）的 `mandatory` 设为 `true`，下载卡片与更新日志会显示「强制更新」标识。
+- 某条线以下全部强制：把 `minSupported` 调高（如 `"2.10"`），本地版本低于它的客户端必须更新。
+- 站点只负责展示标识；真正的强制逻辑要在客户端里实现（见下一节）。
 
 ### 发版检查清单
 
-- [ ] 安装包已上传到 Release，浏览器直接点 `url` 能下载
-- [ ] `latest.json` 的 `version`、`releasedAt`、`notes` 已更新
-- [ ] `size`、`sha256` 已替换为 `Get-FileHash` / `Length` 的真实结果（不是示例值）
-- [ ] `releases.json` 顶部已插入同一条记录，`version` 与 `latest.json` 一致
-- [ ] 两个 JSON 语法合法（`python -m json.tool` 通过）
-- [ ] 已 `git push`，且 `latest.json?t=时间戳` 拉到的已是新版本
+- [ ] 新 exe 已放进 `downloads/`，旧 exe 已删除
+- [ ] `latest.json` 的 `version`、`releasedAt`、`notes`、`url` 已更新
+- [ ] `size`、`sha256` 是 `Get-FileHash` / `Length` 的真实结果
+- [ ] `releases.json` 顶部已插入同一条记录，旧记录已去掉 `assets`
+- [ ] `index.html` 里写死的 exe 文件名（及可选的首屏兜底值）已更新
+- [ ] 两个 JSON 合法，已推送，线上 `latest.json?t=` 与安装包地址验证通过
 
-## 文件地图与数据流
+## latest.json 字段说明
 
-```
-.
-├── index.html          # 个人主页：Hero / 关于 / 技能 / 项目 / 经历 / 联系
-├── updates.html        # 软件下载与更新日志页（标题、导航、接入说明）
-├── styles.css          # 全站公共样式：CSS 变量、导航、按钮、卡片、动画、响应式
-├── updates.css         # 更新页专用样式（最新版本卡、下载按钮、哈希行、更新日志）
-├── script.js           # 全站公共交互：主题切换、移动菜单、滚动出现、导航高亮、筛选、复制邮箱
-├── updates.js          # 更新页：读取两份 JSON、渲染卡片/日志、复制哈希与清单地址
-├── updates/
-│   ├── latest.json     # 客户端读的最新版本清单
-│   └── releases.json   # 更新日志页读的历史版本数组（倒序，第一项为最新）
-├── .nojekyll           # 跳过 Jekyll，原样发布静态文件
-├── .gitignore          # 忽略 .workbuddy/、_check/、系统文件
-└── README.md           # 本手册
-```
+| 字段 | 含义 |
+| --- | --- |
+| `schema` | 清单格式版本，当前为 `1` |
+| `app` / `channel` | 软件名 `星轨助手`；渠道 `stable` / `beta` |
+| `version` | 最新版本号，不带 `v` 前缀（当前 `2.11`，对应 exe `LOL星轨助手2.11.exe`） |
+| `releasedAt` | 发布时间（ISO 8601，带时区），页面显示为「发布于 2026年12月18日」 |
+| `mandatory` | `true` 时所有旧版本都必须更新 |
+| `minSupported` | 低于此版本强制更新（当前 `2.0`） |
+| `notesUrl` | 更新日志页地址（指向首页） |
+| `notes` | 当前版本的更新说明数组，显示在下载卡片里 |
+| `assets.windows-x64` | `url` 下载地址（百分号编码中文文件名）、`size` 字节数、`sha256` 校验值、`installer`（`portable` / `nsis` / `inno` / `zip`）、`silentArgs` |
 
-```
-index.html   ── styles.css ── script.js
-updates.html ── styles.css + updates.css ── script.js + updates.js ── fetch ── updates/latest.json
-                                                                              └─ updates/releases.json
-```
+`updates/releases.json` 顶层是 `{ "schema": 1, "app": "星轨助手", "releases": [ ... ] }`，每条记录的 `assets` 可省略。
 
-- 主题偏好存在 `localStorage.theme`（`dark` / `light`），首屏前由 `<head>` 内联脚本同步，避免闪烁。
-- `script.js` 与 `updates.js` 都在页面底部加载，`script.js` 在前。`updates.html` 复用 `script.js`，其中菜单、筛选、复制邮箱等逻辑对不存在的元素已做空值保护。
-- 更新页里动态生成的按钮用 `data-copy="文本"` 标记（哈希复制、清单地址复制），由 `updates.js` 统一委托处理。
-- 修改类名或删除元素前，先全局搜索一下是否被 JS 选中（`getElementById` / `querySelector`），例如 `themeToggle`、`menuToggle`、`primaryNav`、`siteHeader`、`latestMount`、`changelogMount`、`copyEmail`、`toast`、`year`。
+## 客户端自动更新（尚未实现）
 
-## 待替换占位内容
+站点已经把客户端需要的东西准备好了：`updates/latest.json` 可被程序直接读取，安装包与 sha256 公开可下载。以后要在启动器里加入检查更新，按下面的逻辑实现即可（目前软件 `D:\星轨助手\` 目录里的代码还没有这段）：
 
-以下是为演示填的占位数据，发布自己的真实信息/软件前逐项替换：
-
-| 位置 | 占位内容 | 替换为 | 状态 |
-| --- | --- | --- | --- |
-| `index.html` | 姓名 `林一舟`、缩写 `LY`、`title`、`og:title` | 你的名字、缩写 | 待替换 |
-| `index.html` | `og:url` | `https://781076764.github.io/` | 已设置 |
-| `index.html` | 职位、简介、3 个统计、关于我、信息卡、技能、6 个项目、3 段经历、社交链接 `github.com/your-username` | 你的真实内容 | 待替换 |
-| `index.html` | 邮箱 `hello@example.com`（4 处，搜索全部替换） | 你的邮箱 | 待替换 |
-| `updates.html` | 软件名 `Nebula Desktop`（`<title>`、文案） | 你的软件名 | 待替换 |
-| `updates/latest.json`、`updates/releases.json` | `app: "Nebula Desktop"`、示例更新说明 | 你的软件名和真实更新说明 | 待替换 |
-| 两份 JSON 的 `url` | `github.com/your-username/your-app/releases/...` | 你的仓库 Release 附件地址 | 待替换 |
-| 两份 JSON 的 `sha256` / `size` | 按示例文件名算出的哈希与示例大小 | `Get-FileHash` 与文件长度 | 待替换 |
-| `updates/latest.json` | `notesUrl` | 已设为线上更新页地址；换域名后同步改 | 已设置 |
+- 请求 `GET https://781076764.github.io/updates/latest.json?t=<毫秒时间戳>`，加时间戳绕开 GitHub Pages 约 10 分钟的 CDN 缓存；启动时检查一次，之后每 24 小时一次，失败静默重试。
+- 比较版本号（`2.11` 这种两段式按数字逐段比较：`2.12 > 2.11`，`2.9 < 2.11`）；低于 `minSupported` 或 `mandatory` 为 `true` 时不得跳过。
+- 下载到 `%TEMP%`，计算 SHA-256 与清单 `sha256` 比对，不一致删除并报错；一致后以管理员权限运行 `LOL星轨助手<新版本>.exe`，或直接提示用户下载。
+- 升级完成后提醒用户点击「一键启用 / 更新内置插件」，配置保留在 `datastore` 中不受影响。
 
 ## 常见问题
 
-**推送后页面没变化？**
-1. 等 1–2 分钟，Pages 重新构建需要时间；去仓库 **Actions** 看 `pages build and deployment` 是否绿色通过。
-2. 浏览器缓存：`Ctrl + F5` 强制刷新，或用无痕窗口。
-3. 清单 JSON 有 CDN 缓存（约 10 分钟）：请求时带 `?t=时间戳` 立即读到最新。
-4. 确认改动真的提交了：`git status`、`git log --oneline -3`。
-
-**更新页显示「无法读取版本清单 / 无法读取更新日志」？**
-- 多半是用 `file://` 双击打开的，改用本地 HTTP 服务或线上地址访问。
-- 或者 JSON 语法错了：跑 `python -m json.tool updates/latest.json` 看报错行号（常见是末尾多逗号、中文引号、漏了转义）。
-- 文件被重命名或移走：路径必须是 `updates/latest.json`、`updates/releases.json`（区分大小写）。
+**首页下载卡片 / 更新日志显示「无法读取版本清单 / 无法读取更新日志」？**
+- 用了 `file://` 双击打开，或 JSON 语法错误。用 `python -m json.tool` 查报错行号（常见：末尾多逗号、中文引号）。
+- 确认 `updates/latest.json`、`updates/releases.json` 路径和大小写没变。
 
 **下载按钮 404？**
-- Release 附件的标签（`v1.4.2`）、文件名、`url` 三者拼写不一致；在浏览器直接打开 `url` 验证。
-- Release 被删、被改为草稿，或软件仓库不是公开仓库。
-- 浏览器下载的 `url` 用了 `your-username/your-app` 占位没替换。
+- 看 `url` 里的版本号与 `downloads/` 里的文件名是否一致（注意 `.exe` 后的百分号编码）。
+- 确认 exe 已 `git add` 并推送；新 exe 超过 GitHub 100MB 硬限制时不能放仓库（当前 4.6MB 没问题），需改用 GitHub Releases 并在 `url` 里填 Release 附件地址。
+- 用浏览器直接打开 `url` 验证，或在 PowerShell 里 `curl.exe -I <url>` 看状态码。
 
-**更新页样式乱了？**
-- `updates.html` 必须同时按顺序引入 `styles.css` 和 `updates.css`；`updates.css` 依赖 `styles.css` 顶部定义的 CSS 变量（`--card`、`--border`、`--gradient` 等），不要单独删掉或改名。
+**推送后页面没变化？**
+- 等 1–2 分钟，去仓库 **Actions** 看 `pages build and deployment` 是否通过。
+- 浏览器缓存：`Ctrl + F5`；清单缓存：请求带 `?t=时间戳`。
+- `git status`、`git log --oneline -3` 确认改动已提交推送。
 
-**改了主题色但更新页没跟上？**
-- 两个页面共用 `styles.css` 的变量，改 `:root` 即可；更新页 `updates.css` 里有少量固定的半透明色（标签、下载面板渐变），按需搜索 `rgba(108, 140, 255` 微调。
+**想换截图或增删预览图？**
+- 新截图建议 16:10、宽度 1000–1200px、压缩到 300KB 以内，放进 `assets/screenshots/`。
+- 在 `index.html` `#gallery` 里复制/修改一个 `figure.gallery-item`：按钮 `data-caption` 是灯箱说明，`img` 的 `alt` 是替代文本，下面 `figcaption` 是卡片标题与副标题。
 
-**想回滚到某个版本？**
+**想改导航或删掉某个区块？**
+- 导航在 `index.html` 的 `nav#primaryNav`，每项 `href="#区块id"` 必须与对应 `<section id="...">` 一致，否则滚动高亮不生效。
+- 删除区块时，把导航里对应链接一并删掉。
+
+**样式错乱？**
+- 必须保留 `styles.css` 在 `updates.css` 之前加载且顺序不变；`updates.css` 依赖 `styles.css` 的变量和基础类。主题切换按 `html[data-theme="dark"|"light"]`，偏好存在 `localStorage.theme`。
+
+**回滚到上一个版本？**
 
 ```bash
-git log --oneline -10          # 找到目标提交
-git revert <提交号>            # 生成一个反向提交（推荐，保留历史）
+git log --oneline -10
+git revert <提交号>     # 推荐：生成反向提交，保留历史
 git push
-# 或者本地临时看旧版本：git checkout <提交号> -- index.html
 ```
 
-**如何绑定自定义域名？**
+**想绑定自定义域名？**
 1. 域名服务商处添加 CNAME 记录指向 `781076764.github.io`。
 2. 仓库根目录新建 `CNAME` 文件，内容只写域名（如 `www.yourdomain.com`），提交推送。
-3. 仓库 **Settings → Pages → Custom domain** 填该域名并 Save，DNS 校验通过后勾选 **Enforce HTTPS**。
-4. 换域名后记得同步改 `index.html` 的 `og:url`、`updates/latest.json` 的 `notesUrl` 和本文档里的地址。
+3. 仓库 **Settings → Pages → Custom domain** 填域名并 Save，校验通过后勾选 **Enforce HTTPS**。
+4. 同步修改：`updates/latest.json` 的 `url`、`notesUrl`，`updates/releases.json` 的 `url`，`index.html` 的 `og:url` / `og:image`，以及本手册里的地址。

@@ -1,31 +1,26 @@
 {
   "schema": 1,
-  "app": "Nebula Desktop",
+  "app": "星轨助手",
   "channel": "stable",
-  "version": "1.4.2",
-  "releasedAt": "2026-12-19T10:00:00+08:00",
+  "version": "2.11",
+  "releasedAt": "2026-12-18T04:03:00+08:00",
   "mandatory": false,
-  "minSupported": "1.2.0",
-  "notesUrl": "https://781076764.github.io/updates.html",
+  "minSupported": "2.0",
+  "notesUrl": "https://781076764.github.io/",
   "notes": [
-    "新增：批量导出 PDF 时可选合并为单个文件",
-    "修复：高 DPI 屏幕下窗口首次打开时模糊的问题",
-    "优化：冷启动速度提升约 30%"
+    "新增：海克斯提示框精细化改版，缩小并上移至卡片下边框内侧，不再遮挡刷新骰子按钮",
+    "新增：三档推荐评级「首选 / 保底可选 / 可考虑刷新」，增减值与胜率独立着色",
+    "优化：局内 OCR 采样周期由 220ms 缩短至 150ms，漏检宽限期降至 800ms",
+    "新增：启动器显示实时运行状态，并新增一行彩色软件提示文字",
+    "调整：成品统一命名 LOL星轨助手<版本号>.exe，构建前自动校验版本号一致性"
   ],
   "assets": {
     "windows-x64": {
-      "url": "https://github.com/your-username/your-app/releases/download/v1.4.2/NebulaDesktop-1.4.2-x64-setup.exe",
-      "size": 48213248,
-      "sha256": "4be434dfa516f904be1b4448469ecc76714a54cb22200c210450143ef04576c9",
-      "installer": "nsis",
-      "silentArgs": "/S"
-    },
-    "windows-arm64": {
-      "url": "https://github.com/your-username/your-app/releases/download/v1.4.2/NebulaDesktop-1.4.2-arm64-setup.exe",
-      "size": 46198272,
-      "sha256": "c4cb08045f9721cabb762e799234f9761c7e5e634ea62094d5ae9f35b7ffe599",
-      "installer": "nsis",
-      "silentArgs": "/S"
+      "url": "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.11.exe",
+      "size": 4844032,
+      "sha256": "dfed177b0eb86650f76bef8f435aa160afecbd4bfb7229cec40704edf946004f",
+      "installer": "portable",
+      "silentArgs": ""
     }
   }
 }

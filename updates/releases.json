@@ -1,88 +1,53 @@
 {
   "schema": 1,
-  "app": "Nebula Desktop",
+  "app": "星轨助手",
   "releases": [
     {
-      "version": "1.4.2",
-      "date": "2026-12-19",
+      "version": "2.11",
+      "date": "2026-12-18",
       "mandatory": false,
-      "minSupported": "1.2.0",
+      "minSupported": "2.0",
       "changes": [
-        "新增：批量导出 PDF 时可选合并为单个文件",
-        "修复：高 DPI 屏幕下窗口首次打开时模糊的问题",
-        "优化：冷启动速度提升约 30%"
+        "新增：海克斯提示框精细化改版，缩小并上移至卡片下边框内侧，不再遮挡刷新骰子按钮",
+        "新增：三档推荐评级「首选 / 保底可选 / 可考虑刷新」，增减值与胜率独立着色",
+        "优化：局内 OCR 采样周期由 220ms 缩短至 150ms，漏检宽限期降至 800ms",
+        "新增：启动器显示实时运行状态，并新增一行彩色软件提示文字",
+        "调整：成品统一命名 LOL星轨助手<版本号>.exe，构建前自动校验版本号一致性"
       ],
       "assets": {
         "windows-x64": {
-          "url": "https://github.com/your-username/your-app/releases/download/v1.4.2/NebulaDesktop-1.4.2-x64-setup.exe",
-          "size": 48213248,
-          "sha256": "4be434dfa516f904be1b4448469ecc76714a54cb22200c210450143ef04576c9"
-        },
-        "windows-arm64": {
-          "url": "https://github.com/your-username/your-app/releases/download/v1.4.2/NebulaDesktop-1.4.2-arm64-setup.exe",
-          "size": 46198272,
-          "sha256": "c4cb08045f9721cabb762e799234f9761c7e5e634ea62094d5ae9f35b7ffe599"
+          "url": "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.11.exe",
+          "size": 4844032,
+          "sha256": "dfed177b0eb86650f76bef8f435aa160afecbd4bfb7229cec40704edf946004f"
         }
       }
     },
     {
-      "version": "1.4.1",
-      "date": "2026-11-08",
+      "version": "2.1",
+      "date": "2026-12-18",
       "mandatory": false,
-      "minSupported": "1.2.0",
+      "minSupported": "2.0",
       "changes": [
-        "修复：部分网络环境下检查更新超时的问题",
-        "修复：托盘菜单偶发残留旧语言文案的问题",
-        "优化：安装包体积减少约 8%"
-      ],
-      "assets": {
-        "windows-x64": {
-          "url": "https://github.com/your-username/your-app/releases/download/v1.4.1/NebulaDesktop-1.4.1-x64-setup.exe",
-          "size": 47890432,
-          "sha256": "4716510de9f1f40c35483d366cbf7b9aebfc3c76329e8d3f9a168d319b8070b3"
-        }
-      }
+        "新增：海克斯提示框按卡片比例定位（宽 0.232H、高 0.068H、底边 0.676H），完整收容于海克斯卡片下边框内侧",
+        "新增：三档推荐评级「首选 / 保底可选 / 可考虑刷新」，相对胜率增减与该英雄绝对胜率独立着色",
+        "优化：局内漏检宽限期缩短至 800ms，OCR 采样周期由 220ms 加快至 150ms",
+        "新增：启动器状态文字改为实时运行状态（等待游戏开始 / 局内识别中 · 永恩 等），下方新增一行彩色软件提示",
+        "调整：项目目录合并归档，拆分为 源码 / 编译后文件 两个子目录，构建脚本全部改为相对路径并自动同步 CHANGELOG"
+      ]
     },
     {
-      "version": "1.4.0",
-      "date": "2026-10-21",
+      "version": "2.0",
+      "date": "2026-12-17",
       "mandatory": false,
-      "minSupported": "1.2.0",
+      "minSupported": "2.0",
       "changes": [
-        "新增：命令面板，支持快速切换工作区与执行常用操作",
-        "新增：暗色主题下的自动对比度适配",
-        "修复：导出文件名包含特殊字符时写入失败的问题",
-        "调整：最低支持 Windows 10 1809（64 位）"
-      ],
-      "assets": {
-        "windows-x64": {
-          "url": "https://github.com/your-username/your-app/releases/download/v1.4.0/NebulaDesktop-1.4.0-x64-setup.exe",
-          "size": 47034112,
-          "sha256": "a3576293e6aa5ad4ce8522ddb07cca94dfe1141fbb9e49c0b4d996573bc48fbe"
-        },
-        "windows-arm64": {
-          "url": "https://github.com/your-username/your-app/releases/download/v1.4.0/NebulaDesktop-1.4.0-arm64-setup.exe",
-          "size": 45110272,
-          "sha256": "c78e5ea3997c639077b55e25b344d78e4d5ad9c7ba612259f3fc7f2d26a7d04e"
-        }
-      }
-    },
-    {
-      "version": "1.3.5",
-      "date": "2026-09-02",
-      "mandatory": false,
-      "minSupported": "1.1.0",
-      "changes": [
-        "修复：旧版本因协议变更无法连接服务端，请尽快升级",
-        "安全：更新下载链路改为 HTTPS + 哈希校验"
-      ],
-      "assets": {
-        "windows-x64": {
-          "url": "https://github.com/your-username/your-app/releases/download/v1.3.5/NebulaDesktop-1.3.5-x64-setup.exe",
-          "size": 44120064,
-          "sha256": "53a2b2a4b25ace734a98f72b12ef993810a6ec520cc6ed0238075bdb2d8373d3"
-        }
-      }
+        "新增：单文件一体化启动器，内置 Pengu Loader v1.1.6 核心、客户端增强插件、局内海克斯自动识别模块与 IFEO 桥接器",
+        "新增：随游戏自动启停，启动器未运行时随客户端自动静默拉起（无 UAC 弹窗），游戏关闭约 5 秒后自动退出",
+        "新增：「海克斯大乱斗局内卡牌胜率显示」与「星轨助手启动器随游戏自启」双独立开关，以及「客户端增强助手」主开关",
+        "新增：大乱斗与海克斯专属增强——无 CD 换人、持续 / 单次全占、单英雄独占、保护期毫秒级秒抢、队友头像预抢",
+        "新增：选人界面英雄头像左下角显示 S+～C 层级、正上方显示海克斯胜率；局内海克斯 OCR 自动识别支持 4K 缩放与模糊纠错",
+        "新增：自动开始 / 自动接受栏移至「寻找对局」上方并同行显示倒计时；移植 Sona 16 项客户端增强"
+      ]
     }
   ]
 }

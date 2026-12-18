@@ -1,6 +1,7 @@
 /* ==========================================================================
-   更新日志 / 下载页脚本
+   星轨助手官网脚本
    数据来源：updates/latest.json（最新版本）、updates/releases.json（历史版本）
+   功能：渲染下载卡片与更新日志、首屏版本信息绑定、图片灯箱、复制文本
    ========================================================================== */
 (function () {
   "use strict";
@@ -15,7 +16,7 @@
   var WIN_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.4 4.4v7H3V5.4zM11.4 4.2 21 3v8.4h-9.6V4.2zM3 12.6h7.4v7L3 18.6v-6zM11.4 12.6H21V21l-9.6-1.3v-7.1z"></path></svg>';
   var DOWN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>';
   var SHIELD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3z"></path><path d="m9 12 2 2 4-4"></path></svg>';
-  var REFRESH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"></path><path d="M21 3v6h-6"></path></svg>';
+  var CUBE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg>';
 
   /* ---------- 工具函数 ---------- */
   function esc(value) {
@@ -53,6 +54,13 @@
     "windows-arm64": "Windows ARM64"
   };
 
+  var INSTALLER_LABELS = {
+    nsis: "NSIS 安装包",
+    inno: "Inno Setup 安装包",
+    portable: "单文件版",
+    zip: "压缩包"
+  };
+
   var CHANGE_TYPES = {
     "新增": "feat",
     "修复": "fix",
@@ -63,7 +71,12 @@
     "升级": "misc"
   };
 
-  /* 把「新增：xxx」渲染成 彩色标签 + 正文 */
+  function assetSubtitle(asset, size) {
+    var label = INSTALLER_LABELS[asset.installer] || "安装包";
+    return label + (size ? " · " + size : "");
+  }
+
+  /* 把「新增：xxx」渲染成彩色标签 + 正文 */
   function renderChange(text) {
     var raw = String(text || "");
     var match = raw.match(/^(新增|修复|优化|安全|调整|移除|升级)[:：]\s*/);
@@ -100,6 +113,36 @@
     });
   }
 
+  /* ---------- 首屏 / 页面里的版本信息绑定 ---------- */
+  function bindLatest(data) {
+    var assets = data.assets || {};
+    var firstKey = Object.keys(assets)[0];
+    var firstAsset = firstKey ? assets[firstKey] : null;
+    var sizeText = firstAsset ? formatBytes(firstAsset.size) : "";
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-bind]"), function (el) {
+      var key = el.getAttribute("data-bind");
+      if (key === "version") el.textContent = "v" + data.version;
+      else if (key === "version-num") el.textContent = data.version;
+      else if (key === "date") el.textContent = formatDate(data.releasedAt);
+      else if (key === "size" && sizeText) el.textContent = sizeText;
+      else if (key === "app" && data.app) el.textContent = data.app;
+    });
+
+    if (firstAsset) {
+      var url = safeUrl(firstAsset.url);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-bind-href="download"]'), function (link) {
+        link.setAttribute("href", url);
+      });
+    }
+
+    if (Array.isArray(data.notes) && data.notes.length) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-bind-list="notes"]'), function (list) {
+        list.innerHTML = renderChanges(data.notes);
+      });
+    }
+  }
+
   /* ---------- 渲染最新版本卡片 ---------- */
   function renderLatest(data) {
     if (!latestMount) return;
@@ -108,6 +151,8 @@
       return;
     }
 
+    bindLatest(data);
+
     var assets = data.assets || {};
     var assetKeys = Object.keys(assets);
 
@@ -115,7 +160,6 @@
       var asset = assets[key] || {};
       var label = ARCH_LABELS[key] || key;
       var size = formatBytes(asset.size);
-      var sub = (asset.installer ? String(asset.installer).toUpperCase() + " 安装包" : "安装包") + (size ? " · " + size : "");
       var hash = String(asset.sha256 || "");
       var primary = index === 0 ? " dl-btn-primary" : "";
 
@@ -123,7 +167,7 @@
         '<div class="dl-item">',
         '  <a class="dl-btn' + primary + '" href="' + esc(safeUrl(asset.url)) + '" target="_blank" rel="noopener noreferrer">',
         '    <span class="dl-icon" aria-hidden="true">' + WIN_ICON + "</span>",
-        '    <span class="dl-text"><strong>' + esc(label) + "</strong><small>" + esc(sub) + "</small></span>",
+        '    <span class="dl-text"><strong>' + esc(label) + "</strong><small>" + esc(assetSubtitle(asset, size)) + "</small></span>",
         '    <span class="dl-arrow" aria-hidden="true">' + DOWN_ICON + "</span>",
         "  </a>",
         hash ? '  <div class="dl-hash"><span class="hash-label">SHA-256</span><code title="' + esc(hash) + '">' + esc(hash) + '</code><button class="copy-btn" type="button" data-copy="' + esc(hash) + '">复制</button></div>' : "",
@@ -132,9 +176,9 @@
     }).join("");
 
     var meta = [
-      "<span>" + WIN_ICON + "Windows 10 1809+（64 位）</span>",
-      "<span>" + SHIELD_ICON + "下载后可核对 SHA-256</span>",
-      "<span>" + REFRESH_ICON + "客户端支持自动检查更新</span>"
+      "<span>" + WIN_ICON + "Windows 10 / 11（64 位）</span>",
+      "<span>" + SHIELD_ICON + "核对 SHA-256 校验值</span>",
+      "<span>" + CUBE_ICON + "内置 Pengu 核心 · 单文件免安装</span>"
     ].join("");
 
     var badges = [
@@ -145,16 +189,19 @@
 
     latestMount.innerHTML = [
       '<article class="latest-card">',
-      '  <div class="latest-main">',
-      '    <div class="latest-meta">' + badges + '<span class="latest-date">发布于 ' + esc(formatDate(data.releasedAt)) + "</span></div>",
-      '    <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
-      '    <ul class="change-list">' + renderChanges(data.notes) + "</ul>",
-      "  </div>",
-      '  <aside class="download-panel" aria-label="下载安装包">',
-      "    <h3>下载安装包</h3>",
+      '  <div class="latest-banner" aria-hidden="true"></div>',
+      '  <div class="latest-body">',
+      '    <div class="latest-main">',
+      '      <div class="latest-meta">' + badges + '<span class="latest-date">发布于 ' + esc(formatDate(data.releasedAt)) + "</span></div>",
+      '      <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
+      '      <ul class="change-list">' + renderChanges(data.notes) + "</ul>",
+      "    </div>",
+      '    <aside class="download-panel" aria-label="下载">',
+      "      <h3>下载单文件版</h3>",
       downloads || '<div class="state-card">清单中暂无可用安装包。</div>',
-      '    <div class="dl-meta">' + meta + "</div>",
-      "  </aside>",
+      '      <div class="dl-meta">' + meta + "</div>",
+      "    </aside>",
+      "  </div>",
       "</article>"
     ].join("");
   }
@@ -186,6 +233,10 @@
       if (index === 0) badges.push('<span class="pill pill-live"><span class="pill-dot" aria-hidden="true"></span>最新</span>');
       if (release.mandatory) badges.push('<span class="pill pill-warn">强制更新</span>');
 
+      var footer = links
+        ? '    <div class="release-downloads">' + links + "</div>"
+        : '    <p class="release-note">旧版本安装包不再提供下载，请下载最新版本。</p>';
+
       return [
         '<article class="release-item' + (index === 0 ? " is-latest" : "") + '">',
         '  <div class="release-side">',
@@ -195,7 +246,7 @@
         "  </div>",
         '  <div class="release-body">',
         '    <ul class="change-list compact">' + renderChanges(release.changes) + "</ul>",
-        links ? '    <div class="release-downloads">' + links + "</div>" : "",
+        footer,
         "  </div>",
         "</article>"
       ].join("\n");
@@ -269,17 +320,54 @@
     });
   });
 
-  /* ---------- 复制清单地址 ---------- */
-  var manifestBtn = document.getElementById("copyManifestUrl");
-  if (manifestBtn) {
-    var manifestUrl = new URL("updates/latest.json", window.location.href).href;
-    manifestBtn.setAttribute("data-url", manifestUrl);
-    manifestBtn.addEventListener("click", function () {
-      copyText(manifestUrl).then(function () {
-        showToast("已复制清单地址：" + manifestUrl);
-      }).catch(function () {
-        showToast("复制失败，请手动复制地址栏路径 /updates/latest.json");
-      });
-    });
+  /* ---------- 图片灯箱 ---------- */
+  var lightboxEl = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxCaption = document.getElementById("lightboxCaption");
+  var lightboxClose = document.getElementById("lightboxClose");
+  var lastFocus = null;
+
+  function openLightbox(trigger) {
+    if (!lightboxEl || !lightboxImg) return;
+    var img = trigger.querySelector("img");
+    if (!img) return;
+    lastFocus = trigger;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || "";
+    if (lightboxCaption) {
+      lightboxCaption.textContent = trigger.getAttribute("data-caption") || img.alt || "";
+    }
+    lightboxEl.classList.add("show");
+    lightboxEl.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    if (lightboxClose) lightboxClose.focus();
   }
+
+  function closeLightbox() {
+    if (!lightboxEl || !lightboxEl.classList.contains("show")) return;
+    lightboxEl.classList.remove("show");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    var trigger = target.closest("[data-lightbox]");
+    if (trigger) {
+      openLightbox(trigger);
+      return;
+    }
+
+    if (!lightboxEl) return;
+    if (target.closest("#lightboxClose") || target === lightboxEl) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLightbox();
+  });
 })();
