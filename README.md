@@ -8,34 +8,34 @@
 
 | 内容 | 地址 |
 | --- | --- |
-| 官网首页（下载 / 更新日志） | https://781076764.github.io/ |
-| 客户端读取的最新版本清单 | https://781076764.github.io/updates/latest.json |
-| 更新日志数据源 | https://781076764.github.io/updates/releases.json |
-| 当前安装包下载地址 | https://781076764.github.io/downloads/LOL星轨助手2.11.exe |
+| 官网首页（下载 / 更新日志） | https://lyz0613.cc.cd/ |
+| 客户端读取的最新版本清单 | https://lyz0613.cc.cd/updates/latest.json |
+| 更新日志数据源 | https://lyz0613.cc.cd/updates/releases.json |
+| 当前安装包下载地址 | https://lyz0613.cc.cd/downloads/LOL星轨助手2.20.exe |
 | GitHub 仓库（`main` 分支根目录发布） | https://github.com/781076764/781076764.github.io |
 | 构建/发布记录 | https://github.com/781076764/781076764.github.io/actions |
 
-> 旧地址 `/updates.html` 仍然可用，它是一个立即跳转到首页的过渡页。
+> 自定义域名 `lyz0613.cc.cd` 由仓库根目录的 `CNAME` 绑定；旧的 `781076764.github.io` 地址会自动 301 跳转过来，仍然可用。旧地址 `/updates.html` 是一个立即跳转到首页的过渡页。
 
 ## 目录结构
 
 ```
 D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
-├── index.html            # 官网首页：首屏 / 功能特性 / 界面预览 / 快速上手 / 下载 / 更新日志 / FAQ
+├── index.html            # 官网首页：日蚀首屏 / 跑马灯 / 功能 Bento / 横向预览 / 快速上手 / 下载 / 更新日志 / FAQ
 ├── updates.html          # 旧地址兼容页：meta refresh + 脚本跳转到首页（保留 hash）
-├── styles.css            # 公共样式：主题变量、导航、按钮、首屏基础布局、页脚、动效
-├── updates.css           # 官网专属样式：首屏截图、功能卡、预览墙、灯箱、步骤卡、下载卡、更新日志、FAQ
-├── script.js             # 公共交互：主题切换、移动菜单、滚动出现动画、导航高亮
-├── updates.js            # 官网数据与交互：渲染 latest/releases、首屏版本绑定、图片灯箱、复制
+├── styles.css            # 全局设计系统：明暗主题令牌、排版、导航、胶囊按钮、滚动进度、提示、通用动效
+├── updates.css           # 页面区块样式：日蚀首屏、跑马灯、Bento 卡、粘性横向预览、灯箱、步骤、下载卡、更新日志、FAQ、页脚
+├── script.js             # 交互：主题切换、菜单、出现动画、星空画布、标题拆字、数字滚动、聚光卡、横向预览驱动
+├── updates.js            # 数据与交互：渲染 latest/releases、备用线路、首屏版本绑定、图片灯箱、复制
 ├── updates/
 │   ├── latest.json       # 给客户端和首页下载卡片读的「最新版本清单」
 │   └── releases.json     # 更新日志页读的「历史版本数组」（倒序，第一项为最新）
 ├── assets/
 │   ├── star.png          # 品牌图标（导航 logo、favicon 回退）
-│   ├── header.png        # 星空横幅（下载卡片顶部背景）
+│   ├── header.png        # 星空横幅（备用素材，当前首页未直接引用）
 │   └── screenshots/      # 界面预览截图（8 张，源文件来自软件目录 ui-work/preview）
 ├── downloads/
-│   └── LOL星轨助手2.11.exe   # 当前提供下载的单文件版（4.6 MB）
+│   └── LOL星轨助手2.20.exe   # 当前提供下载的单文件版（4.6 MB）
 ├── favicon.ico           # 站点图标
 ├── .nojekyll             # 跳过 Jekyll，原样发布
 ├── .gitignore            # 忽略 .workbuddy/、_check/ 等
@@ -46,23 +46,25 @@ D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
 
 - 截图：`编译后文件/ui-work/preview/`（`bench.png → panel.png`、`hex-integrated.jpg → hex-recommend.jpg`、`hex-ranking.jpg`、`team.png`、`social.png`、`settings.png`、`dock.png`、`launcher.png`）
 - 图标与横幅：`编译后文件/ui-work/art/star.png`、`star.ico → favicon.ico`、`header.png`
-- 安装包：`编译后文件/LOL星轨助手2.11.exe`
+- 安装包：`编译后文件/LOL星轨助手2.20.exe`
 - 文案来源：`D:\星轨助手\CHANGELOG.md` 与 `编译后文件/README.md`
 
 ## 日常修改速查
 
 | 想改什么 | 改哪里 | 怎么找 |
 | --- | --- | --- |
-| 首屏大标题、副标题、简介、按钮文案 | `index.html` 首屏 `#home` | `hero-copy` 里的 `h1`、`hero-role`、`hero-desc`、`hero-cta` |
-| 首屏统计数字 `17` | `index.html` `#home` | `hero-stats`（另外两项由 `latest.json` 自动填充） |
+| 首屏大标题、副标题、简介、按钮文案 | `index.html` 首屏 `#home` | `h1.hero-title`、`p.hero-tagline`、`p.hero-desc`、`div.hero-actions`（标题由脚本拆字入场，文字直接写在 `h1` 里即可） |
+| 首屏统计数字 `17` | `index.html` `#home` | `hero-stats`（版本与体积由 `latest.json` 自动填充）；功能区的数字改 `#features` 的 `.metrics [data-count]` |
+| 首屏日蚀光环 | `updates.css` 第 1 节 + `index.html` 的 `div.eclipse` | 圆盘大小改 `.eclipse` 的 `width`；环的粗细与亮度改 `.eclipse` 的 `--rim`、`.eclipse-ring`、`.eclipse-bloom` |
 | 首屏的版本 / 日期 / 体积 | `updates/latest.json` | 页面用 `data-bind="version" / "date" / "size"` 自动回填；HTML 里的默认值只是加载前兜底 |
-| 功能特性 6 张卡片 | `index.html` `#features` | 每张是 `article.feature-card`：图标 `<svg>` + `h3` + `p`，复制整块即可增删 |
-| 界面预览截图与说明 | `assets/screenshots/` + `index.html` `#gallery` | 换图保持文件名即可；或改 `figure.gallery-item` 里的 `img src/alt`、按钮 `data-caption`、`figcaption` |
-| 快速上手三步与提示条 | `index.html` `#start` | `article.step-card`（01/02/03）与 `div.notice`；注意第 1 步里写死的 exe 文件名要随版本改 |
+| 功能特性 6 张卡片 | `index.html` `#features` | 每张是 `article.bento-card`：`header.b-head`（编号、图标 `<svg>`、`h3`）+ `p.b-copy` + 示意块（`pool-demo` / `hex-demo` / `tier-ladder` / `flow` / `runner-demo` / `tag-cloud`），`b-span-7` 与 `b-span-5` 控制宽度 |
+| 跑马灯文字 | `index.html` 的 `div.marquee` | `.marquee-group` 整组复制两份保持首尾衔接，改文字时两份一起改 |
+| 界面预览截图与说明 | `assets/screenshots/` + `index.html` `#gallery` | 换图保持文件名即可；或改 `figure.h-card` 里的 `img src/alt`、按钮 `data-caption`、`figcaption` 的 `.h-no` / 标题 / 副标题。电脑端由 `script.js` 驱动粘性横向滚动，屏幕 ≤900px 自动变为手指横向滑动 |
+| 快速上手三步与提示条 | `index.html` `#start` | `article.step-row`（01/02/03）与 `div.notice`；注意第 1 步里写死的 exe 文件名要随版本改 |
 | 常见问题 | `index.html` `#faq` | 每个问题是 `details.faq-item`，`summary` 写问题、`div.faq-body` 写答案；第一项带 `open` 默认展开 |
 | 下载卡片 / 更新日志 | `updates/latest.json`、`updates/releases.json` | 页面自动渲染，不要在 HTML 里手改卡片 |
 | 下载区标题与说明 | `index.html` `#download` 的 `section-head` | 搜索 `获取星轨助手` |
-| 主题色、渐变、字体 | `styles.css` 顶部 | `:root` 的 `--accent`、`--accent-2`、`--gradient`、`--font-sans` |
+| 主题色、渐变、字体 | `styles.css` 顶部 | `:root` 与 `html[data-theme="dark"` / `html[data-theme="light"]` 里的 `--accent`、`--accent-2`、`--gradient`、`--font-sans`；浅色主题下首屏文字反白规则在 `updates.css` 里搜 `浅色主题下日蚀` |
 | 站点标题、描述、分享图 | `index.html` `<head>` | `title`、`description`、`og:*` |
 | 页脚与数据署名 | `index.html` `<footer>` | 包含 AramHex（czgreat）CC BY-NC 4.0 署名与「与官方无关」声明，请保留 |
 
@@ -84,6 +86,8 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
 
 发版 = **构建 → 替换 `downloads/` 里的 exe → 改两个 JSON → 改页面里写死的版本号 → 推送**。以下命令均在 `D:\星轨助手\网站\` 目录执行。
 
+> 也可以直接用软件目录里的自动脚本：`D:\星轨助手\源码\一键发布更新.bat`（内部调用 `publish-website.ps1`）。它会替换 `downloads/` 安装包、计算 size 与 SHA-256、生成 `mirrors` 备用线路、更新 `updates/latest.json` 与 `updates/releases.json`，并同步 `index.html` 里的 `data-bind` 兜底版本号、`<code>LOL星轨助手x.xx.exe</code>` 与域名；加 `-Push` 或按脚本提示提交推送。下面是不用脚本时的手动步骤。
+
 1. **构建**：在 `D:\星轨助手\源码\` 双击 `一键打包.bat`，或运行
 
    ```powershell
@@ -95,15 +99,15 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
 2. **替换安装包**：把新 exe 复制到本仓库 `downloads/`，删除旧 exe（仓库只保留当前版本；历史版本靠 `releases.json` 记录，不再提供下载）。
 
    ```bash
-   cp "D:/星轨助手/编译后文件/LOL星轨助手2.12.exe" downloads/
-   git rm -q "downloads/LOL星轨助手2.11.exe"   # 旧版本
+   cp "D:/星轨助手/编译后文件/LOL星轨助手2.21.exe" downloads/
+   git rm -q "downloads/LOL星轨助手2.20.exe"   # 旧版本
    ```
 
 3. **算真实哈希与大小**（PowerShell）：
 
    ```powershell
-   Get-FileHash .\LOL星轨助手2.12.exe -Algorithm SHA256
-   (Get-Item .\LOL星轨助手2.12.exe).Length
+   Get-FileHash .\LOL星轨助手2.21.exe -Algorithm SHA256
+   (Get-Item .\LOL星轨助手2.21.exe).Length
    ```
 
 4. **更新 `updates/latest.json`**（完整示例，把版本号、日期、说明、哈希、大小换成真实值）：
@@ -113,11 +117,11 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
      "schema": 1,
      "app": "星轨助手",
      "channel": "stable",
-     "version": "2.12",
+     "version": "2.21",
      "releasedAt": "2027-01-10T12:00:00+08:00",
      "mandatory": false,
      "minSupported": "2.0",
-     "notesUrl": "https://781076764.github.io/",
+     "notesUrl": "https://lyz0613.cc.cd/",
      "notes": [
        "新增：……",
        "修复：……",
@@ -125,9 +129,12 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
      ],
      "assets": {
        "windows-x64": {
-         "url": "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.12.exe",
+         "url": "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
          "size": 4844032,
          "sha256": "<Get-FileHash 得到的 64 位十六进制>",
+         "mirrors": [
+           "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe"
+         ],
          "installer": "portable",
          "silentArgs": ""
        }
@@ -135,35 +142,36 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
    }
    ```
 
-   - `url` 里的中文文件名要做百分号编码。新版本号只需把 `2.11` 换成 `2.12`（其余 `LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B` 不变），也可以用命令生成：
+   - `url` 里的中文文件名要做百分号编码。新版本号只需把 `2.20` 换成 `2.21`（其余 `LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B` 不变），也可以用命令生成：
 
      ```bash
-     python -c "import urllib.parse;print('https://781076764.github.io/downloads/'+urllib.parse.quote('LOL星轨助手2.12.exe'))"
+     python -c "import urllib.parse;print('https://lyz0613.cc.cd/downloads/'+urllib.parse.quote('LOL星轨助手2.21.exe'))"
      ```
 
    - `notes` 每条以 `新增：` / `修复：` / `优化：` / `安全：` / `调整：` 开头时，页面会自动加彩色标签。
+   - `mirrors`（可选）是字符串数组，页面会在下载按钮下方渲染为「备用线路」小链接；当前发布脚本会写入 jsDelivr 与 GitHub Pages 线路。
    - `installer` 可选 `portable`（单文件版，当前使用）、`nsis`、`inno`、`zip`，只影响页面文案。
 
 5. **更新 `updates/releases.json`**：在 `releases` 数组**最前面**插入新版本记录（`version`、`date`、`mandatory`、`minSupported`、`changes`、`assets`）；上一版记录删掉 `assets`（页面会自动显示「旧版本安装包不再提供下载」）。`latest.json` 的 `notes` 建议与数组第一项的 `changes` 保持一致。
 
-6. **改页面里写死的版本号**：在 `index.html` 搜索 `2.11`——
-   - 快速上手第 1 步里的 `LOL星轨助手2.11.exe` → 新文件名；
-   - 首屏 `data-bind` 的兜底默认值（`v2.11`、`2026年12月18日`、`4.6 MB`）→ 新值（可选，JS 加载成功后会被 `latest.json` 覆盖）。
+6. **改页面里写死的版本号**：在 `index.html` 搜索 `2.20`——
+   - 快速上手第 1 步里的 `LOL星轨助手2.20.exe` → 新文件名；
+   - 首屏 `data-bind` 的兜底默认值（`v2.20`、`2026年12月19日`、`4.6 MB`）→ 新值（可选，JS 加载成功后会被 `latest.json` 覆盖）。
 
 7. **检查并推送**：
 
    ```bash
    python -m json.tool updates/latest.json > /dev/null && python -m json.tool updates/releases.json > /dev/null && echo "JSON OK"
    git add -A
-   git commit -m "release: v2.12"
+   git commit -m "release: v2.21"
    git push
    ```
 
 8. **线上验证**（推送后等 1–2 分钟）：
 
    ```bash
-   curl -s "https://781076764.github.io/updates/latest.json?t=$(date +%s)"
-   curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.12.exe"
+   curl -s "https://lyz0613.cc.cd/updates/latest.json?t=$(date +%s)"
+   curl -s -o /dev/null -w "%{http_code} %{size_download}\n" "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe"
    ```
 
    确认清单是新版本、安装包返回 200 且大小一致；再打开首页强制刷新，看下载卡片与更新日志是否更新。
@@ -189,24 +197,24 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
 | --- | --- |
 | `schema` | 清单格式版本，当前为 `1` |
 | `app` / `channel` | 软件名 `星轨助手`；渠道 `stable` / `beta` |
-| `version` | 最新版本号，不带 `v` 前缀（当前 `2.11`，对应 exe `LOL星轨助手2.11.exe`） |
-| `releasedAt` | 发布时间（ISO 8601，带时区），页面显示为「发布于 2026年12月18日」 |
+| `version` | 最新版本号，不带 `v` 前缀（当前 `2.20`，对应 exe `LOL星轨助手2.20.exe`） |
+| `releasedAt` | 发布时间（ISO 8601，带时区），页面显示为「发布于 2026年12月19日」 |
 | `mandatory` | `true` 时所有旧版本都必须更新 |
 | `minSupported` | 低于此版本强制更新（当前 `2.0`） |
-| `notesUrl` | 更新日志页地址（指向首页） |
+| `notesUrl` | 更新日志页地址（指向首页，当前为 `https://lyz0613.cc.cd/`） |
 | `notes` | 当前版本的更新说明数组，显示在下载卡片里 |
-| `assets.windows-x64` | `url` 下载地址（百分号编码中文文件名）、`size` 字节数、`sha256` 校验值、`installer`（`portable` / `nsis` / `inno` / `zip`）、`silentArgs` |
+| `assets.windows-x64` | `url` 下载地址（百分号编码中文文件名）、`mirrors` 备用线路数组（可选）、`size` 字节数、`sha256` 校验值、`installer`（`portable` / `nsis` / `inno` / `zip`）、`silentArgs` |
 
 `updates/releases.json` 顶层是 `{ "schema": 1, "app": "星轨助手", "releases": [ ... ] }`，每条记录的 `assets` 可省略。
 
-## 客户端自动更新（尚未实现）
+## 客户端自动更新
 
-站点已经把客户端需要的东西准备好了：`updates/latest.json` 可被程序直接读取，安装包与 sha256 公开可下载。以后要在启动器里加入检查更新，按下面的逻辑实现即可（目前软件 `D:\星轨助手\` 目录里的代码还没有这段）：
+自 **v2.20** 起，启动器已内置自动检查更新与无缝自更新（实现代码在软件仓库 `D:\星轨助手\源码\`，不在本站仓库）：
 
-- 请求 `GET https://781076764.github.io/updates/latest.json?t=<毫秒时间戳>`，加时间戳绕开 GitHub Pages 约 10 分钟的 CDN 缓存；启动时检查一次，之后每 24 小时一次，失败静默重试。
-- 比较版本号（`2.11` 这种两段式按数字逐段比较：`2.12 > 2.11`，`2.9 < 2.11`）；低于 `minSupported` 或 `mandatory` 为 `true` 时不得跳过。
-- 下载到 `%TEMP%`，计算 SHA-256 与清单 `sha256` 比对，不一致删除并报错；一致后以管理员权限运行 `LOL星轨助手<新版本>.exe`，或直接提示用户下载。
-- 升级完成后提醒用户点击「一键启用 / 更新内置插件」，配置保留在 `datastore` 中不受影响。
+- 启动后异步读取线上清单，优先访问 `https://lyz0613.cc.cd/updates/latest.json`，并自动降级到 jsDelivr（fastly / testingcf / cdn）与 `781076764.github.io`，大陆网络下不阻塞启动。
+- 清单字段保持不变：`version`、`releasedAt`、`notes`、`mandatory`、`minSupported`、`assets.windows-x64.{url,size,sha256}`；发版时照常更新 `latest.json` 即可，网站不需要额外改动。
+- 版本号自 2.20 起为两位小数（如 `2.20`、`2.21`）；旧的两段式写法（`2.1`、`2.11`）仍保留在 `releases.json` 历史记录里。
+- 升级完成后插件与运行时文件由启动器同步，个人配置保留在 `datastore` 中不受影响。
 
 ## 常见问题
 
@@ -226,7 +234,7 @@ python -m json.tool updates/latest.json > /dev/null && python -m json.tool updat
 
 **想换截图或增删预览图？**
 - 新截图建议 16:10、宽度 1000–1200px、压缩到 300KB 以内，放进 `assets/screenshots/`。
-- 在 `index.html` `#gallery` 里复制/修改一个 `figure.gallery-item`：按钮 `data-caption` 是灯箱说明，`img` 的 `alt` 是替代文本，下面 `figcaption` 是卡片标题与副标题。
+- 在 `index.html` `#gallery` 里复制/修改一个 `figure.h-card`：按钮 `data-caption` 是灯箱说明，`img` 的 `alt` 是替代文本，下面 `figcaption` 里 `.h-no` 是序号，`strong` 是标题、`small` 是副标题。
 
 **想改导航或删掉某个区块？**
 - 导航在 `index.html` 的 `nav#primaryNav`，每项 `href="#区块id"` 必须与对应 `<section id="...">` 一致，否则滚动高亮不生效。

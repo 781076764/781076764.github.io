@@ -76,6 +76,39 @@
     return label + (size ? " · " + size : "");
   }
 
+  /* ---------- 备用下载线路 ---------- */
+  function mirrorLabel(url) {
+    var host = "";
+    try {
+      host = new URL(url, location.href).hostname.toLowerCase();
+    } catch (e) {
+      host = "";
+    }
+    if (host.indexOf("fastly.jsdelivr") === 0) return "jsDelivr Fastly";
+    if (host.indexOf("testingcf.jsdelivr") === 0) return "jsDelivr CF";
+    if (host.indexOf("cdn.jsdelivr") === 0) return "jsDelivr";
+    if (host.indexOf("github.io") >= 0) return "GitHub Pages";
+    return host || "镜像";
+  }
+
+  function renderMirrors(asset) {
+    var list = Array.isArray(asset.mirrors)
+      ? asset.mirrors.filter(function (u) {
+          return /^https?:\/\//i.test(String(u || ""));
+        })
+      : [];
+    if (!list.length) return "";
+    return (
+      '  <div class="dl-mirrors"><span class="hash-label">备用线路</span>' +
+      list
+        .map(function (url) {
+          return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(mirrorLabel(url)) + "</a>";
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
   /* 把「新增：xxx」渲染成彩色标签 + 正文 */
   function renderChange(text) {
     var raw = String(text || "");
@@ -171,6 +204,7 @@
         '    <span class="dl-arrow" aria-hidden="true">' + DOWN_ICON + "</span>",
         "  </a>",
         hash ? '  <div class="dl-hash"><span class="hash-label">SHA-256</span><code title="' + esc(hash) + '">' + esc(hash) + '</code><button class="copy-btn" type="button" data-copy="' + esc(hash) + '">复制</button></div>' : "",
+        renderMirrors(asset),
         "</div>"
       ].join("");
     }).join("");
