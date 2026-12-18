@@ -3,6 +3,29 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.21",
+                         "date":  "2026-12-19",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "修复：局内海克斯浮窗置顶强化与换大区诊断加固：Badge.cs 每次刷新调用 SetWindowPos(HWND_TOPMOST, SWP_NOACTIVATE) 防止切换大区或窗口模式后浮窗被游戏窗口覆盖；Watch.cs 新增窗口句柄/样式附加与异常日志，并将 watch.log 去重扩容至 200 行。",
+                                         "新增：启动器底部栏改版：版本号徽章由左上角移至右下角，新增手动「检查更新 / 立即更新 / 重试更新」按钮，并在左侧常驻显示「当前已是最新版本 / 正在检查更新 / 发现新版本」等版本状态文字。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.21.exe"
+                                                                        ],
+                                                            "size":  4865024,
+                                                            "sha256":  "204967456018d343196b0785d055913bafd38d2a8c714b032de561a350611dde"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.20",
                          "date":  "2026-12-19",
                          "mandatory":  false,
@@ -11,20 +34,7 @@
                                          "新增：启动器自动检查更新与无缝自更新：启动后异步检查线上清单（优先访问 Cloudflare 加速域名 https://lyz0613.cc.cd/updates/latest.json，自动降级至 fastly / testingcf / cdn.jsdelivr.net 与 781076764.github.io，中国大陆访问稳定不阻塞启动）。",
                                          "新增：一键同步发布到官网脚本：新增 publish-website.ps1 与 一键发布更新.bat，打包后可自动替换官网 downloads/ 安装包、计算 size 与 SHA-256、更新 updates/latest.json、updates/releases.json 与 index.html 兜底版本号，并可选自动提交推送至 GitHub Pages。",
                                          "修复：版本规则与细节优化：版本号升级为两位小数格式（2.20），启动器内置兼容十进制与分段比较的统一版本号算法，避免 2.11 与 2.2 比较冲突；微调启动器左上角版本徽章宽度以更好适配 4 字符版本号；内置文件同步改为 index.js 与 launch.exe 独立容错，客户端运行中也能正常同步最新插件脚本。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.20.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.20.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.20.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.20.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.20.exe"
-                                                                        ],
-                                                            "size":  4861440,
-                                                            "sha256":  "b0ef055f76ffce06c576ec69bf22a2c5cbfd740f7eaca563d826c48dc1f6d5a5"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.11",
