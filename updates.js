@@ -188,6 +188,7 @@
 
     var assets = data.assets || {};
     var assetKeys = Object.keys(assets);
+    var heroMode = latestMount.getAttribute("data-variant") === "hero";
 
     var downloads = assetKeys.map(function (key, index) {
       var asset = assets[key] || {};
@@ -203,7 +204,8 @@
         '    <span class="dl-text"><strong>' + esc(label) + "</strong><small>" + esc(assetSubtitle(asset, size)) + "</small></span>",
         '    <span class="dl-arrow" aria-hidden="true">' + DOWN_ICON + "</span>",
         "  </a>",
-        hash ? '  <div class="dl-hash"><span class="hash-label">SHA-256</span><code title="' + esc(hash) + '">' + esc(hash) + '</code><button class="copy-btn" type="button" data-copy="' + esc(hash) + '">复制</button></div>' : "",
+        /* 首屏卡片不显示 SHA-256 行（仍保留在清单与更新日志里） */
+        !heroMode && hash ? '  <div class="dl-hash"><span class="hash-label">SHA-256</span><code title="' + esc(hash) + '">' + esc(hash) + '</code><button class="copy-btn" type="button" data-copy="' + esc(hash) + '">复制</button></div>' : "",
         renderMirrors(asset),
         "</div>"
       ].join("");
@@ -223,13 +225,11 @@
 
     var dateLine = '<span class="latest-date">发布于 ' + esc(formatDate(data.releasedAt)) + "</span>";
     var downloadsBlock = downloads || '<div class="state-card">清单中暂无可用安装包。</div>';
-    var heroMode = latestMount.getAttribute("data-variant") === "hero";
 
     if (heroMode) {
-      /* 首屏右侧紧凑卡片：下载按钮、校验值与备用线路在上，更新说明在下 */
+      /* 首屏右侧卡片：徽章日期 → 标题 → 下载按钮与备用线路 → 完整更新说明 → 环境说明 */
       latestMount.innerHTML = [
         '<article class="latest-card latest-card-hero">',
-        '  <div class="latest-banner" aria-hidden="true"></div>',
         '  <div class="latest-body">',
         '    <div class="latest-meta">' + badges + dateLine + "</div>",
         '    <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
@@ -244,15 +244,6 @@
         "  </div>",
         "</article>"
       ].join("");
-
-      var notesList = latestMount.querySelector(".latest-notes .change-list");
-      if (notesList) {
-        var syncNotesFade = function () {
-          notesList.classList.toggle("is-overflow", notesList.scrollHeight > notesList.clientHeight + 2);
-        };
-        syncNotesFade();
-        window.addEventListener("resize", syncNotesFade);
-      }
       return;
     }
 

@@ -63,7 +63,7 @@ D:\星轨助手\网站\         # 本仓库根目录（Git 仓库）
 | 快速上手三步与提示条 | `index.html` `#start` | `article.step-row`（01/02/03）与 `div.notice`；注意第 1 步里写死的 exe 文件名要随版本改 |
 | 常见问题 | `index.html` `#faq` | 每个问题是 `details.faq-item`，`summary` 写问题、`div.faq-body` 写答案；第一项带 `open` 默认展开 |
 | 下载卡片 / 更新日志 | `updates/latest.json`、`updates/releases.json` | 页面自动渲染，不要在 HTML 里手改卡片 |
-| 首屏右侧下载卡片 | `index.html` 首屏 `aside#download` + `updates.js` | 卡片宿主是 `#latestMount[data-variant="hero"]`，由 `renderLatest` 的 hero 分支渲染：徽章日期 → 标题 → 下载按钮 + SHA-256 + 备用线路 → 更新说明（超出时内部滚动并淡出）→ 环境说明；样式在 `updates.css` 搜 `首屏右侧下载卡片`，矮屏（高 ≤860px）自动压缩、≤800px 隐藏环境说明 |
+| 首屏右侧下载卡片 | `index.html` 首屏 `aside#download` + `updates.js` | 卡片宿主是 `#latestMount[data-variant="hero"]`，由 `renderLatest` 的 hero 分支渲染：徽章日期 → 标题 → 下载按钮 + 备用线路 → 更新说明（完整展开，不截断，不显示顶部横幅与 SHA-256 行）→ 环境说明；样式在 `updates.css` 搜 `首屏右侧下载卡片`，矮屏（高 ≤880px）自动压缩、≤800px 隐藏环境说明，中宽屏（981–1180px）右栏收窄至 480px |
 | 主题色、渐变、字体 | `styles.css` 顶部 | `:root` 与 `html[data-theme="dark"` / `html[data-theme="light"]` 里的 `--accent`、`--accent-2`、`--gradient`、`--font-sans`；浅色主题下首屏文字反白规则在 `updates.css` 里搜 `浅色主题下日蚀` |
 | 站点标题、描述、分享图 | `index.html` `<head>` | `title`、`description`、`og:*` |
 | 页脚与数据署名 | `index.html` `<footer>` | 包含 AramHex（czgreat）CC BY-NC 4.0 署名与「与官方无关」声明，请保留 |
