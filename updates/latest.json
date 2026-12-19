@@ -2,25 +2,26 @@
     "schema":  1,
     "app":  "星轨助手",
     "channel":  "stable",
-    "version":  "2.24",
-    "releasedAt":  "2026-12-19T05:36:51+08:00",
+    "version":  "2.30",
+    "releasedAt":  "2026-12-19T18:53:05+08:00",
     "mandatory":  false,
     "minSupported":  "2.0",
     "notesUrl":  "https://lyz0613.cc.cd/",
     "notes":  [
-                  "新增：全自动无感更新：启动器随游戏自动启动或手动打开检测到任意新版本时，不再等待点击，立即在后台自动下载、校验 SHA-256、替换为新版程序并无缝重启同步内置插件，全程无需用户操作；网络偶发波动时支持后台自动重试（最多 2 次），同时保留手动「检查更新 / 重试更新」按钮。"
+                  "新增：新增 4 张海克斯卡牌布局识别：扩展局内采样宽度（1.40*H）、Cards / Reader / Offers / Watch 与浮窗 Badge，自适应支持 3 卡与 4 卡两类海克斯选择界面（4 卡按 (-1.5, -0.5, +0.5, +1.5) * 0.342*H 对齐）。",
+                  "修复：修复单个 2 字短标题偶现「待识别」：针对 WinRT OCR 在大留白下易漏识「台风」等两字标题的问题，新增单列紧裁二次补救识别（ScanColumnTight），当整行匹配中出现个别漏识卡片时自动定位亮字包围盒并缩放到最佳高度重扫补全。"
               ],
     "assets":  {
                    "windows-x64":  {
-                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
+                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
                                        "mirrors":  [
-                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
-                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
-                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe",
-                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.24.exe"
+                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
+                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
+                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
+                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe"
                                                    ],
-                                       "size":  4870144,
-                                       "sha256":  "5f9f111f13d4293631fa4f82f896b714d677c49c25244b80e653d2e8f6d44985",
+                                       "size":  4881408,
+                                       "sha256":  "ab724aec8c9d97715392455636977fbf2f89ce4acff2425b690c4279738f92f9",
                                        "installer":  "portable",
                                        "silentArgs":  ""
                                    }
