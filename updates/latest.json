@@ -2,26 +2,27 @@
     "schema":  1,
     "app":  "星轨助手",
     "channel":  "stable",
-    "version":  "2.30",
-    "releasedAt":  "2026-12-19T23:00:41+08:00",
+    "version":  "2.31",
+    "releasedAt":  "2026-12-20T01:54:33+08:00",
     "mandatory":  false,
     "minSupported":  "2.0",
     "notesUrl":  "https://lyz0613.cc.cd/",
     "notes":  [
-                  "新增：新增 4 张海克斯卡牌布局识别：扩展局内采样宽度（1.40*H）、Cards / Reader / Offers / Watch 与浮窗 Badge，自适应支持 3 卡与 4 卡两类海克斯选择界面（4 卡按 (-1.5, -0.5, +0.5, +1.5) * 0.342*H 对齐）。",
-                  "修复：修复单个 2 字短标题偶现「待识别」：针对 WinRT OCR 在大留白下易漏识「台风」等两字标题的问题，新增单列紧裁二次补救识别（ScanColumnTight），当整行匹配中出现个别漏识卡片时自动定位亮字包围盒并缩放到最佳高度重扫补全。"
+                  "修复：修复同名海克斯（如「罪恶快感」）偶现「待识别」：hex-snapshot.json 中存在「罪恶快感」与「罪恶快感！」两条规范化后重名的条目，旧逻辑将两者同时置空导致永不匹配；现新增保留标点的精确匹配字典（ExactKey）并按无标点优先 / 样本数兜底解决碰撞，同时在单列补救识别中先尝试整列非反色识别并校验是否命中海克斯库。",
+                  "新增：选人界面「秒抢」统一改为「预抢」并延长监听至 15 秒：统一按钮、提示与日志文案为「预抢」，将 SNIPE_TIMEOUT_MS 由 6.5s 延长至 15s 以覆盖超过 10 秒的保护倒计时。",
+                  "新增：房间「自动开始」状态与倒计时移至栏外右侧：将 .ar-status 移出开关栏改为绝对定位浮于右侧外部，彻底避免倒计时变化时整条开关栏宽度抖动位移。"
               ],
     "assets":  {
                    "windows-x64":  {
-                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
+                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
                                        "mirrors":  [
-                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
-                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
-                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe",
-                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe"
+                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
+                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
+                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
+                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe"
                                                    ],
-                                       "size":  4881408,
-                                       "sha256":  "27f91ef641c2116eadd3d7938c56d7b8eb416ba6ee88b41a5cdf29643363542d",
+                                       "size":  4882432,
+                                       "sha256":  "e4e43989ad408c67bba2238b5f9d946bf88d3bfbb83a13621e2f9cc0f461c88e",
                                        "installer":  "portable",
                                        "silentArgs":  ""
                                    }
