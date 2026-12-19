@@ -3,7 +3,7 @@
     "app":  "星轨助手",
     "channel":  "stable",
     "version":  "2.30",
-    "releasedAt":  "2026-12-19T18:53:05+08:00",
+    "releasedAt":  "2026-12-19T23:00:41+08:00",
     "mandatory":  false,
     "minSupported":  "2.0",
     "notesUrl":  "https://lyz0613.cc.cd/",
@@ -21,7 +21,7 @@
                                                        "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.30.exe"
                                                    ],
                                        "size":  4881408,
-                                       "sha256":  "ab724aec8c9d97715392455636977fbf2f89ce4acff2425b690c4279738f92f9",
+                                       "sha256":  "27f91ef641c2116eadd3d7938c56d7b8eb416ba6ee88b41a5cdf29643363542d",
                                        "installer":  "portable",
                                        "silentArgs":  ""
                                    }
