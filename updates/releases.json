@@ -3,6 +3,28 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.32",
+                         "date":  "2026-12-25",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "调整：海克斯大乱斗统计数据升级至 `AramHex data-v29`：游戏版本 16.24，统计截至 2026-12-23，有效样本由 1,566 万场增至 6,445 万场；同步更新全分段英雄评级、海克斯胜率、召唤师技能搭配与 16.24 核心出装推荐。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe"
+                                                                        ],
+                                                            "size":  5182464,
+                                                            "sha256":  "8e42cd520aa227f47bee97b63c1412c6caafb9a6b00fe39e98078744d22412c2"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.31",
                          "date":  "2026-12-20",
                          "mandatory":  false,
@@ -11,20 +33,7 @@
                                          "修复：修复同名海克斯（如「罪恶快感」）偶现「待识别」：hex-snapshot.json 中存在「罪恶快感」与「罪恶快感！」两条规范化后重名的条目，旧逻辑将两者同时置空导致永不匹配；现新增保留标点的精确匹配字典（ExactKey）并按无标点优先 / 样本数兜底解决碰撞，同时在单列补救识别中先尝试整列非反色识别并校验是否命中海克斯库。",
                                          "新增：选人界面「秒抢」统一改为「预抢」并延长监听至 15 秒：统一按钮、提示与日志文案为「预抢」，将 SNIPE_TIMEOUT_MS 由 6.5s 延长至 15s 以覆盖超过 10 秒的保护倒计时。",
                                          "新增：房间「自动开始」状态与倒计时移至栏外右侧：将 .ar-status 移出开关栏改为绝对定位浮于右侧外部，彻底避免倒计时变化时整条开关栏宽度抖动位移。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.31.exe"
-                                                                        ],
-                                                            "size":  4882432,
-                                                            "sha256":  "e4e43989ad408c67bba2238b5f9d946bf88d3bfbb83a13621e2f9cc0f461c88e"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.30",
