@@ -1,0 +1,17 @@
+{
+    "schema":  1,
+    "seq":  29,
+    "patch":  "16.24",
+    "corePatch":  "16.24",
+    "date":  "2026-12-23",
+    "matches":  64451257,
+    "url":  "https://lyz0613.cc.cd/updates/hex-snapshot.json",
+    "mirrors":  [
+                    "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/updates/hex-snapshot.json",
+                    "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/updates/hex-snapshot.json",
+                    "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/updates/hex-snapshot.json",
+                    "https://781076764.github.io/updates/hex-snapshot.json"
+                ],
+    "size":  1710056,
+    "sha256":  "a4e776a2e5431280cb1db183c3a89394edadda9a0b86a00d5c295cecd281098b"
+}

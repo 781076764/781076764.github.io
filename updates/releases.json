@@ -3,26 +3,36 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.40",
+                         "date":  "2026-12-25",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "新增：海克斯大乱斗数据云端自动同步与无感热更新：官网仓库新增定时 GitHub Actions（每天自动检查 czgreat/aramhex-data 并在云端校验生成 updates/hex-snapshot.json 与 updates/data-latest.json）。",
+                                         "新增：启动器顶部新增对局数据版本徽章：在 ORBIT 右侧显示当前生效的对局数据版本（如 对局数据 16.24 · v29），热更新完成后自动刷新并弹出提示。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe"
+                                                                        ],
+                                                            "size":  5196288,
+                                                            "sha256":  "e97fa242fa8fbe6210d4c15ed0b324ec9764b2919a2b7340fbc99f544614ad94"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.32",
                          "date":  "2026-12-25",
                          "mandatory":  false,
                          "minSupported":  "2.0",
                          "changes":  [
                                          "调整：海克斯大乱斗统计数据升级至 `AramHex data-v29`：游戏版本 16.24，统计截至 2026-12-23，有效样本由 1,566 万场增至 6,445 万场；同步更新全分段英雄评级、海克斯胜率、召唤师技能搭配与 16.24 核心出装推荐。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.32.exe"
-                                                                        ],
-                                                            "size":  5182464,
-                                                            "sha256":  "8e42cd520aa227f47bee97b63c1412c6caafb9a6b00fe39e98078744d22412c2"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.31",

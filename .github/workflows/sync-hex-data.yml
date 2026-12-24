@@ -1,0 +1,37 @@
+name: Sync AramHex Data
+
+on:
+  schedule:
+    - cron: '0 4,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check and sync latest AramHex data
+        run: node scripts/sync-hex-data.mjs
+
+      - name: Commit and push if updated
+        run: |
+          if [ -z "$(git status --porcelain updates/data-latest.json updates/hex-snapshot.json)" ]; then
+            echo "No data update."
+            exit 0
+          fi
+          META=$(node -e "const d=require('./updates/data-latest.json'); console.log(d.patch+' v'+d.seq)")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/data-latest.json updates/hex-snapshot.json
+          git commit -m "data: sync aramhex ${META}"
+          git push
