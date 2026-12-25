@@ -21,6 +21,7 @@ const REL_FILES = [
   'hero_augments.json',
   'hero_spells.json',
   'core_builds.json',
+  'hero_item_holdings.json',
   'item_metadata.json',
   'bands/casual/heroes.json',
   'bands/casual/hero_augments.json',
@@ -74,6 +75,7 @@ async function main() {
   const heroesRaw = docs['heroes.json']
   const augmentsRaw = docs['augments.json']
   const coreBuilds = docs['core_builds.json']
+  const itemHoldings = docs['hero_item_holdings.json'] || {}
   const itemMeta = docs['item_metadata.json']
 
   const heroes = {}
@@ -140,6 +142,33 @@ async function main() {
     }))
   }
 
+  const tier2BootIds = (itemMeta['1001']?.into || [])
+    .map((id) => String(id))
+    .filter((id) => itemMeta[id] && Number(itemMeta[id].total) > 0)
+
+  const boots = {}
+  for (const [id, holdings] of Object.entries(itemHoldings).sort((a, b) => a[0].localeCompare(b[0]))) {
+    const allValid = []
+    for (const bid of tier2BootIds) {
+      const stat = holdings?.[bid]
+      if (stat && stat.games > 0) {
+        allValid.push({
+          id: bid,
+          name: itemMeta[bid].name || bid,
+          games: stat.games,
+          wins: stat.wins,
+          lowSample: Boolean(stat.low_sample),
+        })
+      }
+    }
+    const reliable = allValid.filter((x) => !x.lowSample && x.games >= 1000)
+    const pool = reliable.length >= 3 ? reliable : allValid
+    pool.sort((a, b) => (b.wins / b.games) - (a.wins / a.games) || b.games - a.games)
+    if (pool.length > 0) {
+      boots[id] = pool.slice(0, 3).map(({ id: bid, name, games, wins }) => ({ id: bid, name, games, wins }))
+    }
+  }
+
   const snapshot = {
     patch: String(latest.patch),
     date: String(latest.snapshot_at).slice(0, 10),
@@ -154,6 +183,7 @@ async function main() {
     augments,
     bands,
     builds,
+    boots,
   }
 
   for (const band of bands) {
