@@ -3,6 +3,28 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.70",
+                         "date":  "2026-12-26",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "调整：客户端版本升级提示弹窗：插件升级至新版本后首次打开客户端（或在避开选人 / 对局确认 / 对局中阶段后），自动弹出升级成功提示框并展示本次更新内容（每个版本仅提示一次）"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.70.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.70.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.70.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.70.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.70.exe"
+                                                                        ],
+                                                            "size":  5338624,
+                                                            "sha256":  "69534109d1a00057adb41b97e36feb80e2c6a2979b25964bbb31c507ce76272a"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.61",
                          "date":  "2026-12-26",
                          "mandatory":  false,
@@ -10,20 +32,7 @@
                          "changes":  [
                                          "新增：海克斯出装方案自动置顶 + 清理残留 `[Sona]` 装备集：写入局内商店时动态计算最小 sortrank - 1 并将 星轨海克斯 排至首位，始终置顶于配装方案下拉列表第 1 位。",
                                          "新增：新增鞋子胜率推荐：数据快照与云端同步脚本从 hero_item_holdings.json 提取全 173 位英雄 Tier-2 鞋子胜率数据（按胜率降序取前 3）"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.61.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.61.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.61.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.61.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.61.exe"
-                                                                        ],
-                                                            "size":  5325824,
-                                                            "sha256":  "fe8be616286ed22ca86e465720c830ae3f32dc82b72342bc16ba468543db73d5"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.60",
