@@ -2,26 +2,26 @@
     "schema":  1,
     "app":  "星轨助手",
     "channel":  "stable",
-    "version":  "2.40",
-    "releasedAt":  "2026-12-25T02:41:47+08:00",
+    "version":  "2.41",
+    "releasedAt":  "2026-12-26T01:20:56+08:00",
     "mandatory":  false,
     "minSupported":  "2.0",
     "notesUrl":  "https://lyz0613.cc.cd/",
     "notes":  [
-                  "新增：海克斯大乱斗数据云端自动同步与无感热更新：官网仓库新增定时 GitHub Actions（每天自动检查 czgreat/aramhex-data 并在云端校验生成 updates/hex-snapshot.json 与 updates/data-latest.json）。",
-                  "新增：启动器顶部新增对局数据版本徽章：在 ORBIT 右侧显示当前生效的对局数据版本（如 对局数据 16.24 · v29），热更新完成后自动刷新并弹出提示。"
+                  "修复：修复「符文与召唤师技能」记录错乱问题：大乱斗 / 海克斯大乱斗不再于选人阶段误存快照：此前 FINALIZATION 阶段会立即把上一位英雄的技能写入新换到的英雄；现仅在真正开局（GAME_STARTING / GameStart / InProgress）时保存首次配置。",
+                  "新增：新增「清空记录」按钮：在「英雄选择 → 符文与召唤师技能」设置项中新增清空按钮（显示已保存条数），方便一键清除历史误记配置。"
               ],
     "assets":  {
                    "windows-x64":  {
-                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
+                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
                                        "mirrors":  [
-                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
-                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
-                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe",
-                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.40.exe"
+                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
+                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
+                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
+                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe"
                                                    ],
-                                       "size":  5196288,
-                                       "sha256":  "e97fa242fa8fbe6210d4c15ed0b324ec9764b2919a2b7340fbc99f544614ad94",
+                                       "size":  5201408,
+                                       "sha256":  "0972a98edc59c10e324d06302625466d1e568e0c64025f2593ee58b8e452c666",
                                        "installer":  "portable",
                                        "silentArgs":  ""
                                    }
