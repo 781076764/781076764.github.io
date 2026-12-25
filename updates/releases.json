@@ -3,6 +3,29 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.50",
+                         "date":  "2026-12-26",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "新增：新增局内浮窗遮挡与环境自动检测：启动器启动时自动检测 Windows 简体中文 OCR 语言包 及游戏 game.cfg 显示模式（独占全屏 / 无边框 / 窗口）。",
+                                         "新增：全面加固跨分辨率 / 屏幕比例 / HDR / 窗口偏移兼容性：多比例自适应：采样带扩至宽 1.44*H、高 33%~55%，对 16:10 / 3:2 / 4:3 等非 16:9 窗口自动尝试宽度拟合 layoutH，浮窗坐标同步按命中比例对齐。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.50.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.50.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.50.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.50.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.50.exe"
+                                                                        ],
+                                                            "size":  5211648,
+                                                            "sha256":  "08b35052e598e72078f428d9fb36acff8076e25aeb82c20145143e4dceb938e2"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.41",
                          "date":  "2026-12-26",
                          "mandatory":  false,
@@ -10,20 +33,7 @@
                          "changes":  [
                                          "修复：修复「符文与召唤师技能」记录错乱问题：大乱斗 / 海克斯大乱斗不再于选人阶段误存快照：此前 FINALIZATION 阶段会立即把上一位英雄的技能写入新换到的英雄；现仅在真正开局（GAME_STARTING / GameStart / InProgress）时保存首次配置。",
                                          "新增：新增「清空记录」按钮：在「英雄选择 → 符文与召唤师技能」设置项中新增清空按钮（显示已保存条数），方便一键清除历史误记配置。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.41.exe"
-                                                                        ],
-                                                            "size":  5201408,
-                                                            "sha256":  "0972a98edc59c10e324d06302625466d1e568e0c64025f2593ee58b8e452c666"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.40",
