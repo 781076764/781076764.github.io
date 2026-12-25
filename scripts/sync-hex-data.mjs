@@ -133,6 +133,7 @@ async function main() {
     valid.sort((a, b) => (b.wins / b.games) - (a.wins / a.games) || b.games - a.games)
     builds[id] = valid.slice(0, 3).map((b) => ({
       items: b.items.map((iid) => (itemMeta[iid]?.name ? itemMeta[iid].name : String(iid))),
+      itemIds: b.items.map((iid) => String(iid)),
       ordered: Boolean(b.ordered),
       games: b.games,
       wins: b.wins,
