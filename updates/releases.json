@@ -8,7 +8,6 @@
                          "mandatory":  false,
                          "minSupported":  "2.0",
                          "changes":  [
-                                         "新增：清理全部界面与聊天提示中的残留 `Sona` 文案：将 locales.ts 中所有面向用户的 Sona / 琴女 提示统一替换为「星轨助手」（英文版为 Orbit）。",
                                          "新增：真正置顶局内配装方案至第 1 位并应对切号重新同步：将星轨专属装备集改为 type: 'global'（associatedChampions: []，仅限定 associatedMaps: [12]），使其进入优先级最高的 Global\\Recommended 分组并锁定 sortrank: 1（排在所有 新的配装方案 之上）；切至非海克斯模式时自动移除。"
                                      ],
                          "assets":  {
@@ -31,7 +30,7 @@
                          "mandatory":  false,
                          "minSupported":  "2.0",
                          "changes":  [
-                                         "修复：彻底修复局内配装方案未置顶及旧版 `[Sona]` 残留文件：将星轨专属装备集 sortrank 改为正数 1（此前负数 -1 会被客户端导出器重置为 9999 沉底）。"
+                                         "修复：彻底修复局内配装方案未置顶及旧版残留文件：将星轨专属装备集 sortrank 改为正数 1（此前负数 -1 会被客户端导出器重置为 9999 沉底）。"
                                      ]
                      },
                      {
