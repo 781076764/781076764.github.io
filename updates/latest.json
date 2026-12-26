@@ -2,26 +2,25 @@
     "schema":  1,
     "app":  "星轨助手",
     "channel":  "stable",
-    "version":  "2.71",
-    "releasedAt":  "2026-12-26T06:28:51+08:00",
+    "version":  "2.72",
+    "releasedAt":  "2026-12-26T20:55:52+08:00",
     "mandatory":  false,
     "minSupported":  "2.0",
     "notesUrl":  "https://lyz0613.cc.cd/",
     "notes":  [
-                  "调整：统一升级提示弹窗按钮风格：为 UpgradeNoticeModal 补全 .orbit 容器与设计变量，使「知道了」按钮及配色与主面板保持一致。",
-                  "修复：彻底修复客户端内鼠标指针频繁闪烁：移除全部插件样式表中的 cursor: pointer，统一保持 cursor: default（输入框保留 text，框选画布保留 crosshair），避免在 League Client CEF 中箭头与手型指针来回跳动。"
+                  "修复：彻底修复局内配装方案未置顶及旧版 `[Sona]` 残留文件：将星轨专属装备集 sortrank 改为正数 1（此前负数 -1 会被客户端导出器重置为 9999 沉底）。"
               ],
     "assets":  {
                    "windows-x64":  {
-                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.71.exe",
+                                       "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.72.exe",
                                        "mirrors":  [
-                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.71.exe",
-                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.71.exe",
-                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.71.exe",
-                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.71.exe"
+                                                       "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.72.exe",
+                                                       "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.72.exe",
+                                                       "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.72.exe",
+                                                       "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.72.exe"
                                                    ],
-                                       "size":  5338112,
-                                       "sha256":  "e51539168ea2b402b2730aa7eca2ff8f7f907307df861b8972b1439360e9ba53",
+                                       "size":  5341696,
+                                       "sha256":  "ab8f17e7a26b9e833c09b8fd64b42732913fb028f40f37ce1a4212a2b36aa8a5",
                                        "installer":  "portable",
                                        "silentArgs":  ""
                                    }
