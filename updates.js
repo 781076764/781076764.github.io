@@ -14,9 +14,9 @@
 
   /* ---------- 图标 ---------- */
   var WIN_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.4 4.4v7H3V5.4zM11.4 4.2 21 3v8.4h-9.6V4.2zM3 12.6h7.4v7L3 18.6v-6zM11.4 12.6H21V21l-9.6-1.3v-7.1z"></path></svg>';
-  var DOWN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>';
-  var SHIELD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3z"></path><path d="m9 12 2 2 4-4"></path></svg>';
-  var CUBE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg>';
+  var DOWN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>';
+  var SHIELD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3z"></path><path d="m9 12 2 2 4-4"></path></svg>';
+  var CUBE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg>';
 
   /* ---------- 工具函数 ---------- */
   function esc(value) {
@@ -109,7 +109,7 @@
     );
   }
 
-  /* 把「新增：xxx」渲染成彩色标签 + 正文 */
+  /* 把「新增：xxx」渲染成类型标签 + 正文 */
   function renderChange(text) {
     var raw = String(text || "");
     var match = raw.match(/^(新增|修复|优化|安全|调整|移除|升级)[:：]\s*/);
@@ -218,21 +218,21 @@
     ].join("");
 
     var badges = [
-      '<span class="pill pill-live"><span class="pill-dot" aria-hidden="true"></span>' + (data.mandatory ? "强制更新版本" : "最新稳定版") + "</span>",
-      data.channel ? '<span class="pill pill-muted">' + esc(data.channel) + "</span>" : "",
-      data.minSupported ? '<span class="pill pill-muted">最低支持 v' + esc(data.minSupported) + "</span>" : ""
+      '<span class="lc-flag"><span class="lc-dot" aria-hidden="true"></span>' + (data.mandatory ? "强制更新版本" : "最新稳定版") + "</span>",
+      data.channel ? '<span class="lc-info">' + esc(data.channel) + "</span>" : "",
+      data.minSupported ? '<span class="lc-info">最低支持 v' + esc(data.minSupported) + "</span>" : ""
     ].join("");
 
     var dateLine = '<span class="latest-date">发布于 ' + esc(formatDate(data.releasedAt)) + "</span>";
     var downloadsBlock = downloads || '<div class="state-card">清单中暂无可用安装包。</div>';
 
     if (heroMode) {
-      /* 首屏右侧卡片：徽章日期 → 标题 → 下载按钮与备用线路 → 完整更新说明 → 环境说明 */
+      /* 首屏右侧卡片：状态与日期 → 标题 → 下载按钮与备用线路 → 完整更新说明 → 环境说明 */
       latestMount.innerHTML = [
         '<article class="latest-card latest-card-hero">',
         '  <div class="latest-body">',
         '    <div class="latest-meta">' + badges + dateLine + "</div>",
-        '    <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
+        '    <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver">v' + esc(data.version) + "</span></h2>",
         '    <div class="download-panel" aria-label="下载">',
         downloadsBlock,
         "    </div>",
@@ -253,7 +253,7 @@
       '  <div class="latest-body">',
       '    <div class="latest-main">',
       '      <div class="latest-meta">' + badges + dateLine + "</div>",
-      '      <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver grad-text">v' + esc(data.version) + "</span></h2>",
+      '      <h2 class="latest-title">' + esc(data.app || "") + ' <span class="ver">v' + esc(data.version) + "</span></h2>",
       '      <ul class="change-list">' + renderChanges(data.notes) + "</ul>",
       "    </div>",
       '    <aside class="download-panel" aria-label="下载">',
@@ -290,8 +290,8 @@
       }).join("");
 
       var badges = [];
-      if (index === 0) badges.push('<span class="pill pill-live"><span class="pill-dot" aria-hidden="true"></span>最新</span>');
-      if (release.mandatory) badges.push('<span class="pill pill-warn">强制更新</span>');
+      if (index === 0) badges.push('<span class="rel-badge is-new"><span class="lc-dot" aria-hidden="true"></span>最新</span>');
+      if (release.mandatory) badges.push('<span class="rel-badge is-warn">强制更新</span>');
 
       var footer = links
         ? '    <div class="release-downloads">' + links + "</div>"
