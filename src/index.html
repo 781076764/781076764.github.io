@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星轨助手 · 英雄联盟客户端增强助手 — 下载与更新日志</title>
+    <meta
+      name="description"
+      content="星轨助手是面向英雄联盟客户端的单文件增强助手：内置 Pengu Loader 核心，提供大乱斗共享池助手、海克斯大乱斗局内推荐、选人与对局增强等 17 项客户端功能。"
+    />
+    <meta name="theme-color" content="#090c12" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="星轨助手 · 英雄联盟客户端增强助手" />
+    <meta
+      property="og:description"
+      content="单文件内置 Pengu Loader 核心，大乱斗共享池助手、海克斯大乱斗局内推荐、选人与对局增强，下载即用。"
+    />
+    <meta property="og:url" content="https://lyz0613.cc.cd/" />
+    <meta property="og:image" content="https://lyz0613.cc.cd/assets/screenshots/panel.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/star.png" />
+
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved === "light" ? "light" : "dark";
+          d.setAttribute("data-theme", theme);
+          d.classList.toggle("dark", theme === "dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

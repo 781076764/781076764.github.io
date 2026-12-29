@@ -1,0 +1,375 @@
+/* 自托管字体 */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-sc-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-sc-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-sc-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f4f5f7;
+  --foreground: #131a26;
+  --card: #ffffff;
+  --card-foreground: #131a26;
+  --popover: #ffffff;
+  --popover-foreground: #131a26;
+  --primary: #131a26;
+  --primary-foreground: #ffffff;
+  --secondary: #eef0f4;
+  --secondary-foreground: #131a26;
+  --muted: #e7eaef;
+  --muted-foreground: #5f6a7d;
+  --accent: #f0f2f5;
+  --accent-foreground: #131a26;
+  --destructive: #b23b3b;
+  --destructive-foreground: #ffffff;
+  --border: rgba(16, 24, 40, 0.1);
+  --input: rgba(16, 24, 40, 0.16);
+  --ring: #8a6314;
+
+  --ink-2: #465265;
+  --line-strong: rgba(16, 24, 40, 0.18);
+  --hex-accent: #8a6314;
+  --hex-accent-soft: rgba(160, 118, 36, 0.12);
+  --hex-accent-line: rgba(138, 99, 20, 0.35);
+  --code-bg: #eef0f3;
+  --code-ink: #1c2536;
+  --pos: #1c7a55;
+  --warn: #8a6314;
+  --neg: #b23b3b;
+  --info: #3d5f8a;
+  --frame: #0e1119;
+  --shadow-float: 0 24px 60px -28px rgba(16, 24, 40, 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #090c12;
+  --foreground: #eef1f6;
+  --card: #10141d;
+  --card-foreground: #eef1f6;
+  --popover: #10141d;
+  --popover-foreground: #eef1f6;
+  --primary: #eef1f6;
+  --primary-foreground: #0b0e14;
+  --secondary: #161b27;
+  --secondary-foreground: #eef1f6;
+  --muted: #1d2331;
+  --muted-foreground: #808a9c;
+  --accent: #1d2331;
+  --accent-foreground: #eef1f6;
+  --destructive: #e08585;
+  --destructive-foreground: #1a0606;
+  --border: rgba(232, 238, 250, 0.08);
+  --input: rgba(232, 238, 250, 0.16);
+  --ring: #d9a84e;
+
+  --ink-2: #b6bfce;
+  --line-strong: rgba(232, 238, 250, 0.16);
+  --hex-accent: #d9a84e;
+  --hex-accent-soft: rgba(217, 168, 78, 0.14);
+  --hex-accent-line: rgba(217, 168, 78, 0.4);
+  --code-bg: #1a2030;
+  --code-ink: #dfe5f0;
+  --pos: #7ec9a2;
+  --warn: #d9a84e;
+  --neg: #e08585;
+  --info: #8fb0d9;
+  --frame: #0e1119;
+  --shadow-float: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    line-break: strict;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Vaul 景深缩放背景色 */
+  body[data-vaul-open="true"] {
+    background-color: #05070b;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--hex-accent) 30%, transparent);
+    color: var(--foreground);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    word-break: break-all;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Vaul 背景圆角缩远壳 */
+[vaul-drawer-wrapper] {
+  transform-origin: 50% 0%;
+  background: var(--background);
+}
+
+/* Sonner 堆叠卡入场与悬停扇形展开 */
+@keyframes sonnerCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--stack-y, 0px) + 28px), 0) scale(0.92);
+  }
+  to {
+    opacity: var(--stack-opacity, 1);
+    transform: translate3d(0, var(--stack-y, 0px), 0) scale(var(--stack-scale, 1));
+  }
+}
+
+.sonner-stack.is-entering .sonner-card {
+  animation: sonnerCardIn 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.sonner-card {
+  transform-origin: 50% 100%;
+  transform: translate3d(0, var(--stack-y, 0px), 0) scale(var(--stack-scale, 1));
+  opacity: var(--stack-opacity, 1);
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.sonner-stack::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: -6px;
+  height: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sonner-dock.is-open .sonner-stack::before {
+  height: calc(var(--stack-fanned-h, 230px) + 12px);
+  pointer-events: auto;
+}
+
+.sonner-dock.is-open .sonner-card {
+  transform: translate3d(0, var(--fan-y, 0px), 0) scale(1);
+  opacity: 1;
+}
+
+.sonner-dock.is-open .sonner-dock-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 更新日志四角星芒列表点 */
+.change-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.change-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  background-color: var(--muted-foreground);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M6 0c.5 3.4 2.6 5.5 6 6-3.4.5-5.5 2.6-6 6-.5-3.4-2.6-5.5-6-6 3.4-.5 5.5-2.6 6-6z'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M6 0c.5 3.4 2.6 5.5 6 6-3.4.5-5.5 2.6-6 6-.5-3.4-2.6-5.5-6-6 3.4-.5 5.5-2.6 6-6z'/></svg>") center / contain no-repeat;
+}
+
+/* Accordion 展开收起 */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* 顶栏亚克力毛玻璃效果（模糊由 Tailwind backdrop-blur/saturate 输出，确保双前缀保留） */
+.header-acrylic-hero {
+  background: rgba(10, 14, 24, 0.44);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 32px -16px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.header-acrylic {
+  background: rgba(244, 245, 247, 0.64);
+  border-bottom-color: rgba(16, 24, 40, 0.1);
+  box-shadow:
+    0 10px 28px -18px rgba(16, 24, 40, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .header-acrylic {
+  background: rgba(11, 15, 24, 0.62);
+  border-bottom-color: rgba(232, 238, 250, 0.12);
+  box-shadow:
+    0 10px 30px -16px rgba(0, 0, 0, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* 按钮悬停流光扫过效果 */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(125%);
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
