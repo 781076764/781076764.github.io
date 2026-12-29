@@ -3,26 +3,36 @@
     "app":  "星轨助手",
     "releases":  [
                      {
+                         "version":  "2.80",
+                         "date":  "2026-12-29",
+                         "mandatory":  false,
+                         "minSupported":  "2.0",
+                         "changes":  [
+                                         "新增：接入 shadcn/ui（Tailwind CSS v4 + Radix UI）重构客户端设置面板：采用宿主安全隔离方案（不引入全局 Preflight reset），所有主题变量与样式严格限定在 .orbit / 弹窗 / Radix 弹层容器内，不影响英雄联盟原版客户端 UI。",
+                                         "新增：接入 Kubai Icons 动态线性图标库（`kubai-icons-react@0.36.1`）：替换主导航、功能卡片、弹窗关闭、下拉筛选与勾选图标，保持尺寸、颜色与悬停动画一致。"
+                                     ],
+                         "assets":  {
+                                        "windows-x64":  {
+                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.80.exe",
+                                                            "mirrors":  [
+                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.80.exe",
+                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.80.exe",
+                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.80.exe",
+                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.80.exe"
+                                                                        ],
+                                                            "size":  5747200,
+                                                            "sha256":  "9ccd915f61b29d5045bda5337c8f8d63aa62840fbdec03d57eee5512d3b83fd1"
+                                                        }
+                                    }
+                     },
+                     {
                          "version":  "2.73",
                          "date":  "2026-12-26",
                          "mandatory":  false,
                          "minSupported":  "2.0",
                          "changes":  [
                                          "新增：真正置顶局内配装方案至第 1 位并应对切号重新同步：将星轨专属装备集改为 type: 'global'（associatedChampions: []，仅限定 associatedMaps: [12]），使其进入优先级最高的 Global\\Recommended 分组并锁定 sortrank: 1（排在所有 新的配装方案 之上）；切至非海克斯模式时自动移除。"
-                                     ],
-                         "assets":  {
-                                        "windows-x64":  {
-                                                            "url":  "https://lyz0613.cc.cd/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.73.exe",
-                                                            "mirrors":  [
-                                                                            "https://fastly.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.73.exe",
-                                                                            "https://testingcf.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.73.exe",
-                                                                            "https://cdn.jsdelivr.net/gh/781076764/781076764.github.io@main/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.73.exe",
-                                                                            "https://781076764.github.io/downloads/LOL%E6%98%9F%E8%BD%A8%E5%8A%A9%E6%89%8B2.73.exe"
-                                                                        ],
-                                                            "size":  5342208,
-                                                            "sha256":  "71c0d9116ee187774636b4c394a8b1c329648e0f770725e4922fcafd4c11f3fb"
-                                                        }
-                                    }
+                                     ]
                      },
                      {
                          "version":  "2.72",
